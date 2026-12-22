@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Europe's power plants and where the electricity went, 2025</title>
+<meta name="description" content="34,000 power plant sites in 34 countries, and the electricity that crossed 71 borders in every hour of 2025.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 400; font-display: swap; src: url("fonts/bricolage-grotesque-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 600; font-display: swap; src: url("fonts/bricolage-grotesque-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 700; font-display: swap; src: url("fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); }
+:root {
+  --sea: #e6ebee;
+  --card: #ffffff;
+  --ink: #1f2630;
+  --ink2: #505b68;
+  --rule: #cfd7dc;
+  --export: #9a5b13;
+  --import: #31557f;
+  --sans: "Bricolage Grotesque", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--sea); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.45; }
+button, select, input { font: inherit; color: inherit; }
+a { color: #1d5fb0; }
+#story { position: relative; }
+#stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--sea); }
+#stage canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#cvFlow { cursor: grab; touch-action: pan-y; }
+#cvFlow.zoomed { touch-action: none; }
+#cvFlow.dragging { cursor: grabbing; }
+#steps { position: relative; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
+.step { min-height: 135vh; padding: 0 24px; display: flex; align-items: center; }
+.step.last { min-height: 100vh; min-height: 100svh; }
+.step.first { min-height: 125vh; align-items: flex-start; padding-top: 24vh; }
+.card { pointer-events: auto; width: 340px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+.card h1 { font-size: 29px; line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 10px; }
+.card h2 { font-size: 21px; line-height: 1.18; letter-spacing: -0.01em; margin: 0 0 8px; }
+.card p { margin: 0 0 10px; }
+.card p:last-child { margin-bottom: 0; }
+.card .small { font-size: 13.5px; color: var(--ink2); }
+.card button.link { background: none; border: 0; padding: 6px 0; color: #1d5fb0; text-decoration: underline; cursor: pointer; }
+.exp { color: var(--export); font-weight: 600; }
+.imp { color: var(--import); font-weight: 600; }
+
+#legend { position: absolute; right: 16px; top: 16px; display: flex; flex-direction: column; gap: 2px; background: rgba(255, 255, 255, 0.9); border: 1px solid var(--rule); border-radius: 10px; padding: 8px; }
+#legend button { display: flex; align-items: center; gap: 8px; background: none; border: 0; border-radius: 6px; padding: 3px 8px; font-size: 13.5px; cursor: pointer; text-align: left; min-height: 26px; }
+#legend button:hover { background: #eef2f4; }
+#legend button[aria-pressed="true"] { background: #e2e9ed; font-weight: 600; }
+#legend i { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+#legend .key { font-size: 12px; color: var(--ink2); padding: 4px 8px 2px; max-width: 170px; line-height: 1.35; }
+
+#nav { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); margin-top: 5px; padding-top: 6px; }
+#legend #nav button { font-size: 13px; font-weight: 600; min-width: 48px; min-height: 30px; justify-content: center; border: 1px solid var(--rule); background: #fff; padding: 0; }
+#legend #nav button:disabled { opacity: 0.35; cursor: default; }
+#nav span { font-size: 13px; font-weight: 600; text-align: center; line-height: 1.2; }
+#nav small { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink2); }
+#zoom { position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+#zoom button { background: rgba(255, 255, 255, 0.94); border: 1px solid var(--rule); border-radius: 8px; min-width: 38px; min-height: 34px; padding: 4px 11px; font-size: 13.5px; cursor: pointer; }
+#zoom button:hover { background: #eef2f4; }
+#zoom .pm { display: flex; gap: 6px; }
+#zoom .pm button { font-size: 18px; font-weight: 600; line-height: 1; padding: 4px 0; }
+
+#side { position: absolute; left: 24px; top: 16px; width: 300px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
+#side > div { pointer-events: auto; }
+#clock { background: rgba(255, 255, 255, 0.94); border: 1px solid var(--rule); border-radius: 10px; padding: 9px 16px; }
+#clock b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+#clock span { font-size: 13.5px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+
+#panel { width: 100%; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--rule); border-radius: 10px; padding: 11px 14px; }
+#panel h2 { margin: 0 0 6px; font-size: 17px; }
+#panel p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink2); }
+#panel table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+#panel td { padding: 1px 0; line-height: 18px; border-top: 1px solid #e8edf0; }
+#panel td:last-child { text-align: right; }
+#panel button { background: #fff; border: 1px solid var(--rule); border-radius: 7px; padding: 1px 9px; font-size: 13px; cursor: pointer; float: right; }
+
+#bar { width: 100%; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--rule); border-radius: 10px; padding: 11px 14px; }
+#ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 8px; margin-bottom: 8px; }
+#ctrl button { background: #fff; border: 1px solid var(--rule); border-radius: 7px; padding: 4px 11px; font-size: 13.5px; cursor: pointer; min-height: 32px; }
+#ctrl button.main { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; min-width: 122px; }
+#ctrl button:hover { border-color: #8d99a4; }
+#ctrl label { font-size: 13.5px; color: var(--ink2); }
+#ctrl select { background: #fff; border: 1px solid var(--rule); border-radius: 7px; padding: 5px 6px; font-size: 13.5px; min-height: 34px; max-width: 100%; }
+#stripTitle { font-size: 13px; line-height: 1.35; color: var(--ink2); margin-bottom: 5px; }
+#strip { position: relative; height: 192px; cursor: pointer; touch-action: none; }
+#strip canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+#strip input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+#strip:focus-within { outline: 2px solid #1d5fb0; outline-offset: 3px; border-radius: 4px; }
+
+#tip { position: absolute; z-index: 5; pointer-events: none; background: var(--ink); color: #fff; border-radius: 7px; padding: 6px 10px; font-size: 13px; line-height: 1.35; max-width: 250px; display: none; }
+#tip small { color: #c3ccd5; font-size: 12px; }
+#loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 15px; color: var(--ink2); text-align: center; max-width: 80vw; }
+.hide { display: none !important; }
+
+#about { position: relative; background: #fcfdfd; border-top: 1px solid var(--rule); padding: 48px 24px 60px; }
+#about > div { max-width: 820px; margin: 0 auto; }
+#about h2 { font-size: 22px; margin: 0 0 10px; }
+#about h3 { font-size: 16px; margin: 22px 0 4px; }
+#about p, #about li { font-size: 15px; }
+#about ul { padding-left: 20px; margin: 6px 0; }
+#about .fine { font-size: 13px; color: var(--ink2); }
+:focus-visible { outline: 2px solid #1d5fb0; outline-offset: 2px; }
+
+@media screen and (max-width: 800px) {
+  .step { align-items: flex-end; padding: 0 12px 16px; min-height: 150vh; }
+  .step.first { align-items: flex-end; padding-top: 0; min-height: 100vh; min-height: 100svh; }
+  .step.last { min-height: 100vh; min-height: 100svh; }
+  .card { width: 100%; max-width: 520px; margin: 0 auto; padding: 13px 15px; font-size: 15px; }
+  .card h1 { font-size: 23px; }
+  .card h2 { font-size: 18px; }
+  #legend { left: 8px; right: 8px; top: 8px; flex-direction: row; flex-wrap: wrap; gap: 0 2px; padding: 4px 6px; }
+  #legend button { font-size: 12px; padding: 2px 5px; gap: 5px; min-height: 24px; }
+  #legend .key, #nav { display: none; }
+  #side { display: contents; }
+  #clock { position: absolute; left: 8px; top: 72px; padding: 5px 10px; }
+  #clock b { font-size: 15px; }
+  #clock span { font-size: 12px; }
+  #panel { position: absolute; left: 8px; right: 8px; top: auto; bottom: 214px; width: auto; padding: 8px 12px; max-height: 32vh; overflow: auto; }
+  #panel.intro { display: none; }
+  #panel p { margin: 0; }
+  #panel h2 { margin: 0 0 2px; }
+  #panel button { float: right; margin: 0; padding: 2px 10px; }
+  #bar { position: absolute; left: 8px; right: 8px; bottom: 8px; width: auto; padding: 8px 10px 6px; }
+  #ctrl { gap: 6px; }
+  #ctrl label { display: none; }
+  #stripTitle { margin-bottom: 2px; }
+  #ctrl button { padding: 4px 8px; font-size: 12.5px; }
+  #ctrl button.main { min-width: 104px; }
+  #ctrl select { font-size: 12.5px; padding: 4px 2px; max-width: 108px; }
+  #strip { height: 50px; }
+  #zoom { right: 8px; bottom: auto; top: 72px; gap: 5px; }
+  #zoom .fly { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<div id="story">
+  <div id="stage">
+    <canvas id="cvLand"></canvas>
+    <canvas id="cvEdge"></canvas>
+    <canvas id="cvDots"></canvas>
+    <canvas id="cvFlow" role="img" aria-label="Map of Europe with 34,000 power plant sites and the electricity flows between countries. The figures are also given in the text."></canvas>
+    <div id="loading">Loading 34,000 power plants...</div>
+    <div id="legend" class="hide" role="group" aria-label="Highlight one type of power plant"></div>
+    <div id="zoom" class="hide">
+      <button class="fly" data-fly="central">Central Europe</button>
+      <button class="fly" data-fly="balkans">Balkans</button>
+      <button class="fly" data-fly="nordics">Nordics</button>
+      <button data-fly="all">All</button>
+      <div class="pm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div>
+    </div>
+    <div id="side">
+      <div id="clock" class="hide"><b id="clockDay"></b><span id="clockSub"></span></div>
+      <div id="bar" class="hide">
+        <div id="ctrl">
+          <button id="play" class="main">Play the year</button>
+          <button id="hours">This day by hour</button>
+          <label for="speed">Speed</label>
+          <select id="speed">
+            <option value="normal">Year in 36 s</option>
+            <option value="slow" selected>Year in 72 s</option>
+            <option value="hourly">Every hour, 6 min</option>
+          </select>
+        </div>
+        <div id="stripTitle"></div>
+        <div id="strip"><canvas id="cvStrip"></canvas><input id="dayInput" type="range" min="0" max="364" step="1" value="0" aria-label="Day of the year 2025"></div>
+      </div>
+      <div id="panel" class="hide" aria-live="polite"></div>
+    </div>
+    <div id="tip" role="status"></div>
+  </div>
+  <div id="steps">
+    <section class="step first" data-step="map">
+      <div class="card">
+        <h1>Where Europe's electricity comes from, and where it goes</h1>
+        <p>Each dot is a power plant site that was in service in 2025: 34,000 sites in 34 countries. The bigger the dot, the more power it can deliver.</p>
+        <p class="small">Together they reach 1,056 GW. Rings are plants on standby. Hover or tap for names. Scroll to rearrange the dots.</p>
+        <button class="link" id="skip">Skip to the flows of 2025</button>
+      </div>
+    </section>
+    <section class="step" data-step="fuel">
+      <div class="card">
+        <h2>Many small, few large</h2>
+        <p>Wind (235 GW) and gas (230 GW) are the largest groups, and they could hardly look more different: wind is spread over 7,500 sites, gas over fewer than 800.</p>
+        <p>Nuclear needs only 49 sites for 112 GW.</p>
+        <p class="small">Solar shows farms of about 1 MW and more. Most rooftop solar is missing: these farms are only about 40% of all solar capacity.</p>
+      </div>
+    </section>
+    <section class="step" data-step="year">
+      <div class="card">
+        <h2>Built in waves</h2>
+        <p>The plants still in service tell the history: dams from the 1950s and 1960s, nuclear in the 1980s, gas in the 2000s, then wind and solar.</p>
+        <p>Of the capacity at sites opened since 2010, about three quarters is wind or solar.</p>
+        <p class="small">Year of the oldest unit at each site. For 38 GW, mostly solar and wind, the year is not known.</p>
+      </div>
+    </section>
+    <section class="step" data-step="country">
+      <div class="card">
+        <h2>Every country has its own mix</h2>
+        <p>Nearly half of France's capacity here is nuclear. Norway runs on water, and more than half of Poland's is coal.</p>
+        <p class="small">These are capacities, not production: a nuclear plant runs most of the year, a solar farm only when the sun shines.</p>
+      </div>
+    </section>
+    <section class="step" data-step="flow" data-day="2025-08-28">
+      <div class="card">
+        <h2>The mixes meet at the borders</h2>
+        <p>Back on the map. The bolts now show electricity crossing the borders, averaged over one day. A thicker line means more power.</p>
+        <p>On <b>28 August</b> Germany drew in 13.3 GW net, its highest daily average of the year. Power arrived from every direction.</p>
+        <p class="small"><span class="exp">Brown edge</span>: the country exports more than it imports. <span class="imp">Blue edge</span>: it imports more. White: nearly balanced.</p>
+      </div>
+    </section>
+    <section class="step" data-step="flow" data-day="2025-10-26">
+      <div class="card">
+        <h2>Two months later, a storm</h2>
+        <p>On Sunday <b>26 October</b>, storm Joshua blew over northern Europe. Germany turned around and sent out 12.1 GW net, its highest daily average of the year.</p>
+        <p class="small">Many of the same lines, opposite direction. Look at the borders with the Netherlands, Austria and Switzerland.</p>
+      </div>
+    </section>
+    <section class="step" data-step="flow" data-day="2025-04-28" data-hours="1" data-fly="iberia">
+      <div class="card">
+        <h2>The day the lines went still</h2>
+        <p>On <b>28 April</b>, hour by hour. Shortly after 12:30 the power failed across mainland Spain and Portugal. The flow from Spain to Portugal, more than 2 GW in the morning, stops.</p>
+        <p class="small">The line to France disappears because ENTSO-E has no complete figures for this border in the next 35 hours. It does not mean that nothing was flowing.</p>
+      </div>
+    </section>
+    <section class="step last" data-step="explore"></section>
+  </div>
+</div>
+</main>
+<section id="about">
+  <div>
+    <h2>About the data</h2>
+    <p>Two open data sets, one map: a list of Europe's power plants, and the measured electricity flows between countries for all 8,760 hours of 2025.</p>
+    <h3>What the map leaves out</h3>
+    <ul>
+      <li><b>Small plants.</b> Rooftop solar, small wind farms, small dams and small engines are mostly missing. Compared with Eurostat (31 countries, end of 2024) the map holds 86% of thermal, 82% of hydro and onshore wind, and 41% of all solar capacity.</li>
+      <li><b>Two cables to Britain.</b> The licence does not cover the IFA cable (France) and Nemo Link (Belgium). Exports from France and Belgium, and imports to Britain, are therefore larger than shown: for IFA about 10.6 TWh in the year.</li>
+      <li><b>Links to countries outside the map</b>, such as Ukraine, Moldova, T&uuml;rkiye, Morocco and Malta.</li>
+      <li><b>Luxembourg</b> is counted with Germany, because no flow between the two is published. <b>Ireland</b> includes Northern Ireland for the flows.</li>
+    </ul>
+    <h3>How exact are the positions?</h3>
+    <p>Offshore wind farms were checked against the outlines of EMODnet, and land plants of 500 MW and more against Wikidata. Wrong positions, double entries and plants that were never built were corrected or left out. About 10% of the capacity has only an approximate position, often the nearest town. Lines run between the middle of the countries, not along the real cables.</p>
+    <h3>How to read the flows</h3>
+    <p>Flows are physical: the electricity that really crossed the border, not what was sold. Days are averages by Central European date. Gaps of up to 3 hours are filled in a straight line; longer ones stay empty and the line is hidden.</p>
+    <h3>Sources</h3>
+    <p class="fine">Plants: Global Energy Monitor, Global Integrated Power Tracker, September 2026 release (CC BY 4.0), including solar records from TransitionZero, Solar Asset Mapper, August 2025 (CC BY-NC 4.0); corrected and merged by site. The plant file of this page is therefore CC BY-NC 4.0. Flows: ENTSO-E Transparency Platform, cross-border physical flows (CC BY 4.0), converted to hourly net flows. Offshore positions: EMODnet Human Activities, Wind Farms. Comparison: Eurostat, nrg_inf_epc and nrg_inf_epcrw. Position checks: Wikidata (CC0). Country shapes: Natural Earth. Typeface: Bricolage Grotesque (SIL Open Font License).</p>
+    <p><a href="case-study.html">Case study</a>, <a href="case-study.pdf">PDF</a>, <a href="https://github.com/likrentai/electricityeurope">code and data on GitHub</a></p>
+    <p class="fine">Lik Ren Tai, December 2026. An independent project, not affiliated with any of the organisations above.</p>
+  </div>
+</section>
+<noscript><p style="padding:20px">This page needs JavaScript to draw the map.</p></noscript>
+<script>
+// ===== SETTINGS =====
+const SETTINGS = {
+  colours: {  // validated in this order on the light surface
+    hydro: "#257de0",
+    gas: "#e8601c",
+    wind: "#00a383",
+    solar: "#d99000",
+    oil: "#dc5f95",
+    bio_geo: "#008a17",
+    nuclear: "#6a4ce2",
+    coal: "#d9363a",
+  },  // <- VISUAL
+  names: { hydro: "Hydro", gas: "Gas", wind: "Wind", solar: "Solar farms", oil: "Oil", bio_geo: "Biomass, waste, geothermal", nuclear: "Nuclear", coal: "Coal" },
+  sea: "#e6ebee",  // <- VISUAL
+  land: "#fcfdfd",  // <- VISUAL: the 34 countries
+  otherLand: "#f0f3f4",  // <- VISUAL
+  border: "#bcc5cc",  // <- VISUAL
+  ink: "#1c2430",  // <- VISUAL: bolts
+  track: "rgba(28,36,48,0.30)",  // <- VISUAL: lines under the bolts
+  exportLine: "#9a5b13",  // <- VISUAL
+  importLine: "#31557f",  // <- VISUAL
+  exportBand: "#b8701c",  // <- VISUAL
+  importBand: "#2f6096",  // <- VISUAL
+  bandAlpha: 0.13,  // <- VISUAL: opacity of each of the three strokes of the soft band
+  balancedGW: 0.3,  // <- below this net flow a country gets no coloured edge
+  dotScale: 0.17,  // <- VISUAL: dot radius in px = dotScale x sqrt(MW) on a 1280 px wide map
+  minRadius: 0.6,  // <- VISUAL: smallest dot radius in px
+  dotZoom: 0.55,  // <- VISUAL: how much dots grow when zooming in (0 = not, 1 = with the map)
+  alphas: [0.45, 0.58, 0.7, 0.8],  // <- VISUAL: opacity from the smallest to the largest dots
+  flowDotAlpha: 0.72,  // <- VISUAL: dots behind the flows
+  dimAlpha: 0.07,  // <- VISUAL: other fuels when one is highlighted
+  pack: 0.62,  // <- VISUAL: how densely dots fill the charts
+  flowWidthBase: 1.2,  // <- VISUAL: line width in px at 0 GW
+  flowWidthPerGW: 3.2,  // <- VISUAL
+  flowMinGW: 0.1,  // <- flows below this are hidden
+  boltMin: 4,  // <- VISUAL
+  boltPerWidth: 0.75,  // <- VISUAL
+  boltSpacing: 48,  // <- VISUAL: px between bolts
+  boltSpeed: 40,  // <- VISUAL: px per second at about 1 GW
+  endGap: 14,  // <- VISUAL: px kept free around the middle of a country
+  morphSeconds: 1.6,  // <- time for the dots to rearrange
+  easeSeconds: 0.22,  // <- lines and edges glide to a new value within about this time (no hard flicker)
+  yearSeconds: { normal: 36, slow: 72 },  // <- one year of daily averages
+  hourlyPerSecond: 24,  // <- "every hour": hours per second
+  dayHoursPerSecond: 1.5,  // <- one day played by hour
+  maxZoom: 12,  // <-
+  box: { lonMin: -11, lonMax: 32, latMin: 34.5, latMax: 71.3 },  // <- area that must fit on the screen
+  lon0: 10,  // <- projection centre (Lambert azimuthal equal area)
+  lat0: 52,  // <-
+  views: {  // <- fly-to buttons: lon min, lon max, lat min, lat max
+    central: [2, 20, 44.5, 56],
+    balkans: [13, 30, 36, 48.5],
+    nordics: [4, 31, 54.5, 71],
+    iberia: [-10.5, 6, 35.8, 47],
+  },
+};
+const ANCHOR = { AL: [20.0, 41.1], AT: [14.5, 47.6], BA: [17.8, 44.2], BE: [4.6, 50.6], BG: [25.2, 42.7], CH: [8.2, 46.8], CZ: [15.3, 49.8], DE: [10.2, 51.1], DK: [9.6, 55.9], EE: [25.5, 58.7], ES: [-3.7, 40.2], FI: [25.5, 62.5], FR: [2.4, 46.8], GB: [-1.6, 53.0], GR: [22.0, 39.5], HR: [16.0, 45.4], HU: [19.4, 47.2], IE: [-8.0, 53.3], IT: [12.2, 43.3], LT: [23.9, 55.3], LU: [6.1, 49.8], LV: [24.8, 56.9], ME: [19.3, 42.8], MK: [21.7, 41.6], NL: [5.5, 52.3], NO: [9.5, 61.0], PL: [19.2, 52.1], PT: [-8.2, 39.6], RO: [24.9, 45.9], RS: [20.8, 44.0], SE: [15.5, 60.5], SI: [14.8, 46.1], SK: [19.5, 48.7], XK: [20.9, 42.6] };  // <- where the lines meet in each country
+// ====================
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cvs = { land: $("cvLand"), edge: $("cvEdge"), dots: $("cvDots"), flow: $("cvFlow") };
+const ctxs = {};
+for (const k in cvs) ctxs[k] = cvs[k].getContext("2d");
+const FONT = 'px "Bricolage Grotesque", "Segoe UI", Helvetica, Arial, sans-serif';
+
+let plants = null;
+let F = null;
+let shapes = null;
+let N = 0;
+let W = 0;
+let H = 0;
+let dpr = 1;
+let phone = false;
+
+// ---------- projection ----------
+const D2R = Math.PI / 180;
+const sinP0 = Math.sin(SETTINGS.lat0 * D2R);
+const cosP0 = Math.cos(SETTINGS.lat0 * D2R);
+function laea(lon, lat) {
+  const l = (lon - SETTINGS.lon0) * D2R;
+  const p = lat * D2R;
+  const k = Math.sqrt(2 / (1 + sinP0 * Math.sin(p) + cosP0 * Math.cos(p) * Math.cos(l)));
+  return [k * Math.cos(p) * Math.sin(l), -k * (cosP0 * Math.sin(p) - sinP0 * Math.cos(p) * Math.cos(l))];
+}
+function boundsOf(lonMin, lonMax, latMin, latMax) {
+  const b = [1e9, 1e9, -1e9, -1e9];
+  for (let i = 0; i <= 24; i++) {
+    const lo = lonMin + (lonMax - lonMin) * i / 24;
+    const la = latMin + (latMax - latMin) * i / 24;
+    for (const q of [laea(lo, latMin), laea(lo, latMax), laea(lonMin, la), laea(lonMax, la)]) {
+      b[0] = Math.min(b[0], q[0]);
+      b[1] = Math.min(b[1], q[1]);
+      b[2] = Math.max(b[2], q[0]);
+      b[3] = Math.max(b[3], q[1]);
+    }
+  }
+  return b;
+}
+const BOX = boundsOf(SETTINGS.box.lonMin, SETTINGS.box.lonMax, SETTINGS.box.latMin, SETTINGS.box.latMax);
+
+// ---------- view: screen = map x k + offset ----------
+let view = { k: 1, x: 0, y: 0 };
+let drawn = { k: 1, x: 0, y: 0 };  // the view the still layers were drawn with
+let home = { k: 1, x: 0, y: 0 };
+let baseK = 1;
+let step = { name: "map" };
+
+function insets() {
+  if (phone) return step.name === "explore" ? { l: 4, r: 4, t: 70, b: Math.min(270, H * 0.36) } : { l: 4, r: 4, t: 66, b: Math.min(300, H * 0.36) };
+  if (step.name === "explore") return { l: 340, r: 60, t: 10, b: 10 };
+  return { l: 370, r: 60, t: 14, b: 14 };
+}
+function fitView(b) {
+  const s = insets();
+  const w = W - s.l - s.r;
+  const h = H - s.t - s.b;
+  const k = Math.min(w / (b[2] - b[0]), h / (b[3] - b[1]));
+  return { k, x: s.l + w / 2 - k * (b[0] + b[2]) / 2, y: s.t + h / 2 - k * (b[1] + b[3]) / 2 };
+}
+function viewFor(name) {
+  if (!name || name === "all") return fitView(BOX);
+  const v = SETTINGS.views[name];
+  return fitView(boundsOf(v[0], v[1], v[2], v[3]));
+}
+function clampView(v) {
+  const k = Math.min(home.k * SETTINGS.maxZoom, Math.max(home.k, v.k));
+  if (k <= home.k * 1.001) return { ...home };
+  const cx = Math.min(BOX[2], Math.max(BOX[0], (W / 2 - v.x) / k));
+  const cy = Math.min(BOX[3], Math.max(BOX[1], (H / 2 - v.y) / k));
+  return { k, x: W / 2 - k * cx, y: H / 2 - k * cy };
+}
+
+// ---------- loading ----------
+async function load() {
+  try {
+    const [r1, r2, r3] = await Promise.all([fetch("data/plants.json"), fetch("data/flows.json"), fetch("data/countries.json")]);
+    for (const r of [r1, r2, r3]) if (!r.ok) throw new Error(r.url.split("/").pop() + ": " + r.status);
+    plants = await r1.json();
+    F = await r2.json();
+    shapes = await r3.json();
+  } catch (e) {
+    $("loading").textContent = location.protocol === "file:" ? "Please open this page through a web server. A page opened as a file cannot read its data." : "The data could not be loaded (" + e.message + "). Please reload the page.";
+    return;
+  }
+  prepare();
+  resize();
+  buildLegend();
+  $("loading").remove();
+  $("legend").classList.remove("hide");
+  watchSteps();
+  window.__ready = true;
+}
+
+let mapU = null;  // plant positions on the projected map
+let area = null;  // MW
+let fuelOf = null;
+let level = null;  // opacity level by size
+let delay = null;
+let ring = null;
+let cIndex = {};
+let bIndex = [];
+let dailyNet = {};
+function prepare() {
+  N = plants.mw.length;
+  mapU = new Float32Array(2 * N);
+  area = new Float32Array(N);
+  level = new Uint8Array(N);
+  delay = new Float32Array(N);
+  fuelOf = Uint8Array.from(plants.g);
+  ring = Uint8Array.from(plants.sb);
+  for (let i = 0; i < N; i++) {
+    const q = laea(plants.lon[i] / 1000, plants.lat[i] / 1000);
+    mapU[2 * i] = q[0];
+    mapU[2 * i + 1] = q[1];
+    area[i] = plants.mw[i] / 10;
+    level[i] = area[i] >= 300 ? 3 : area[i] >= 80 ? 2 : area[i] >= 20 ? 1 : 0;
+    const s = Math.sin(i * 12.9898) * 43758.5453;
+    delay[i] = (s - Math.floor(s)) * 0.3;
+  }
+  for (const s of shapes) {
+    s.u = s.p.map((poly) => poly.map((ringPts) => {
+      const a = new Float32Array(ringPts.length * 2);
+      ringPts.forEach((pt, j) => {
+        const q = laea(pt[0], pt[1]);
+        a[2 * j] = q[0];
+        a[2 * j + 1] = q[1];
+      });
+      return a;
+    }));
+  }
+  F.countries.forEach((c, i) => { cIndex[c.id] = i; });
+  bIndex = F.borders.map((b) => [cIndex[b.a], cIndex[b.b]]);
+  F.countries.forEach((c, i) => { dailyNet[c.id] = F.daily.map((row) => netFrom(row)[i]); });
+  F.total = F.total_gw;
+  cur = new Float32Array(F.borders.length);
+  curNet = new Float32Array(F.countries.length);
+  offset = new Float32Array(F.borders.length);
+}
+function netFrom(row) {
+  // net export per country in GW; Luxembourg counts with Germany
+  const net = new Array(F.countries.length).fill(0);
+  const lu = cIndex.LU;
+  const de = cIndex.DE;
+  row.forEach((v, j) => {
+    if (v === null || v === undefined) return;
+    const a = bIndex[j][0] === lu ? de : bIndex[j][0];
+    const b = bIndex[j][1] === lu ? de : bIndex[j][1];
+    net[a] += v / 1000;
+    net[b] -= v / 1000;
+  });
+  net[lu] = net[de];
+  return net;
+}
+
+// ---------- size ----------
+let sizeKey = "";
+function resize() {
+  const w = $("stage").clientWidth;
+  const h = $("stage").clientHeight;
+  const key = w + "x" + h;
+  if (key === sizeKey) return;
+  // a phone hides its address bar while scrolling: ignore small height changes
+  if (sizeKey && w === W && Math.abs(h - H) < 90 && w <= 800) return;
+  sizeKey = key;
+  W = w;
+  H = h;
+  phone = W <= 800;
+  $("panel").style.bottom = "";
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  for (const k in cvs) {
+    cvs[k].width = Math.round(W * dpr);
+    cvs[k].height = Math.round(H * dpr);
+    cvs[k].style.width = W + "px";
+    cvs[k].style.height = H + "px";
+  }
+  home = viewFor("all");
+  baseK = home.k;
+  view = step.fly ? viewFor(step.fly) : { ...home };
+  layouts = {};
+  redrawStill();
+  drawStrip();
+  wake();
+}
+
+// ---------- still layers: land and dots ----------
+let paths = {};
+let spriteCache = {};
+function pathOf(s, v) {
+  const p = new Path2D();
+  for (const poly of s.u) {
+    for (const a of poly) {
+      p.moveTo(v.x + v.k * a[0], v.y + v.k * a[1]);
+      for (let j = 2; j < a.length; j += 2) p.lineTo(v.x + v.k * a[j], v.y + v.k * a[j + 1]);
+      p.closePath();
+    }
+  }
+  return p;
+}
+function clear(c) {
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.clearRect(0, 0, W, H);
+}
+function redrawStill() {
+  drawn = { ...view };
+  for (const k of ["land", "edge", "dots"]) cvs[k].style.transform = "";
+  const c = ctxs.land;
+  clear(c);
+  paths = {};
+  spriteCache = {};
+  for (const s of shapes) {
+    const p = pathOf(s, view);
+    if (s.grid) paths[s.iso] = p;
+    c.fillStyle = s.grid ? SETTINGS.land : SETTINGS.otherLand;
+    c.fill(p, "evenodd");
+    c.strokeStyle = SETTINGS.border;
+    c.lineWidth = 0.7;
+    c.stroke(p);
+  }
+  edgeKey = "";
+  if (!morph) drawDots(1);
+  hitGrid = null;
+}
+let redrawTimer = null;
+function slideStill() {
+  // while moving, slide the drawn layers; redraw them sharply shortly after
+  const r = view.k / drawn.k;
+  const t = `translate(${view.x - drawn.x * r}px, ${view.y - drawn.y * r}px) scale(${r})`;
+  for (const k of ["land", "edge", "dots"]) cvs[k].style.transform = t;
+  clearTimeout(redrawTimer);
+  redrawTimer = setTimeout(() => { redrawStill(); wake(); }, 150);
+}
+
+// ---------- where the dots go ----------
+let layouts = {};
+const golden = Math.PI * (3 - Math.sqrt(5));
+function chartArea() {
+  const s = insets();
+  if (phone) return { l: 10, r: W - 10, t: 74, b: H - s.b };
+  return { l: 400, r: W - (step.name === "country" ? 275 : 240), t: 40, b: H - 60 };
+}
+function radiusScale() {
+  return SETTINGS.dotScale * Math.min(1.35, baseK * (BOX[2] - BOX[0]) / 620);
+}
+function layout(name) {
+  if (layouts[name]) return layouts[name];
+  const pos = new Float32Array(2 * N);
+  const L = { pos, scale: 1, labels: [] };
+  const c = chartArea();
+  const w = c.r - c.l;
+  const h = c.b - c.t;
+  if (name === "fuel") {
+    const order = plants.fuels.map((f, i) => ({ f, i, gw: 0, n: 0, list: [] }));
+    for (let i = 0; i < N; i++) {
+      const o = order[fuelOf[i]];
+      o.gw += area[i];
+      o.n++;
+      o.list.push(i);
+    }
+    order.sort((a, b) => b.gw - a.gw);
+    const cols = phone ? 3 : 4;
+    const rows = Math.ceil(8 / cols);
+    const cw = w / cols;
+    const ch = h / rows;
+    const room = Math.min(cw * 0.47, (ch - 44) / 2);
+    L.scale = room * Math.sqrt(SETTINGS.pack / order[0].gw);
+    order.forEach((o, k) => {
+      const cx = c.l + cw * (k % cols + 0.5);
+      const cy = c.t + ch * Math.floor(k / cols) + (ch - 40) / 2;
+      let sum = 0;
+      o.list.forEach((i, j) => {
+        sum += area[i];
+        const rho = L.scale * Math.sqrt(sum / SETTINGS.pack);
+        pos[2 * i] = cx + rho * Math.cos(j * golden);
+        pos[2 * i + 1] = cy + rho * Math.sin(j * golden);
+      });
+      const R = L.scale * Math.sqrt(sum / SETTINGS.pack);
+      L.labels.push({ x: cx, y: cy + R + 17, t: phone && o.f === "bio_geo" ? "Biomass, waste" : SETTINGS.names[o.f], s: Math.round(o.gw / 1000) + " GW, " + o.n.toLocaleString("en-GB") + " sites", align: "center" });
+    });
+  } else {
+    // stacked bars made of dots: length grows with capacity, fuels in layers
+    const byYear = name === "year";
+    const groups = [];
+    let keyOf = null;
+    if (byYear) {
+      const names = ["before 1950", "1950s", "1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "since 2020", "unknown"];
+      names.forEach((t) => groups.push({ t, gw: 0, list: [] }));
+      keyOf = (i) => { const y = plants.y[i]; return y === 0 ? 9 : y < 1950 ? 0 : Math.min(8, Math.floor((y - 1940) / 10)); };
+    } else {
+      plants.countries.forEach((id) => groups.push({ t: F.countries[cIndex[id]].name, gw: 0, list: [] }));
+      keyOf = (i) => plants.c[i];
+    }
+    for (let i = 0; i < N; i++) {
+      const g = groups[keyOf(i)];
+      g.gw += area[i];
+      g.list.push(i);
+    }
+    if (!byYear) groups.sort((a, b) => b.gw - a.gw);
+    const layer = ["nuclear", "coal", "gas", "oil", "bio_geo", "hydro", "wind", "solar"].map((f) => plants.fuels.indexOf(f));
+    const max = Math.max(...groups.map((g) => g.gw));
+    const upright = byYear && !phone;
+    const labelRoom = upright ? 0 : phone ? (byYear ? 84 : 78) : 150;
+    const n = groups.length;
+    const pitch = upright ? w / n : h / n;
+    const thick = pitch * (upright ? 0.7 : 0.78);
+    const long = (upright ? h - 60 : w - labelRoom - 58);
+    const perMW = long / max;
+    L.scale = Math.sqrt(perMW * thick * SETTINGS.pack / Math.PI);
+    groups.forEach((g, k) => {
+      g.list.sort((a, b) => layer.indexOf(fuelOf[a]) - layer.indexOf(fuelOf[b]) || area[b] - area[a]);
+      let sum = 0;
+      g.list.forEach((i, j) => {
+        const r = Math.min(thick / 2, L.scale * Math.sqrt(area[i]));
+        const across = (j * 0.61803399) % 1;
+        const a = r + across * (thick - 2 * r);
+        const d = (sum + area[i] / 2) * perMW;
+        sum += area[i];
+        if (upright) {
+          pos[2 * i] = c.l + pitch * k + (pitch - thick) / 2 + a;
+          pos[2 * i + 1] = c.b - 24 - d;
+        } else {
+          pos[2 * i] = c.l + labelRoom + d;
+          pos[2 * i + 1] = c.t + pitch * k + (pitch - thick) / 2 + a;
+        }
+      });
+      const gwText = g.gw >= 9950 ? Math.round(g.gw / 1000) : (g.gw / 1000).toFixed(1);
+      if (upright) {
+        L.labels.push({ x: c.l + pitch * (k + 0.5), y: c.b - 4, t: g.t, align: "center" });
+        L.labels.push({ x: c.l + pitch * (k + 0.5), y: c.b - 24 - g.gw * perMW - 10, s: gwText + " GW", align: "center" });
+      } else {
+        const y = c.t + pitch * (k + 0.5) + 4;
+        L.labels.push({ x: c.l + labelRoom - 8, y, t: phone && g.t === "Bosnia and Herzegovina" ? "Bosnia, Herz." : phone && g.t === "North Macedonia" ? "N. Macedonia" : g.t, align: "right", size: Math.min(phone ? 11 : 13, pitch * 0.95) });
+        L.labels.push({ x: c.l + labelRoom + g.gw * perMW + 8, y, s: gwText + (k === 0 || byYear ? " GW" : ""), align: "left", size: Math.min(phone ? 11 : 12.5, pitch * 0.95) });
+      }
+    });
+  }
+  layouts[name] = L;
+  return L;
+}
+
+// a "shape" is where all dots are now: positions and radii
+const now = { pos: null, rad: null, chart: 0 };
+function targetShape(name) {
+  const pos = new Float32Array(2 * N);
+  const rad = new Float32Array(N);
+  if (name === "map") {
+    const s = radiusScale() * Math.pow(view.k / baseK, SETTINGS.dotZoom);
+    for (let i = 0; i < N; i++) {
+      pos[2 * i] = view.x + view.k * mapU[2 * i];
+      pos[2 * i + 1] = view.y + view.k * mapU[2 * i + 1];
+      rad[i] = Math.max(SETTINGS.minRadius, s * Math.sqrt(area[i]));
+    }
+  } else {
+    const L = layout(name);
+    pos.set(L.pos);
+    for (let i = 0; i < N; i++) rad[i] = Math.max(0.45, L.scale * Math.sqrt(area[i]));
+  }
+  return { pos, rad, chart: name === "map" ? 0 : 1 };
+}
+let shapeName = "map";
+let morph = null;
+let highlight = null;
+function morphTo(name) {
+  if (name === shapeName && now.pos) return;
+  const from = { pos: now.pos ? now.pos.slice() : null, rad: now.rad ? now.rad.slice() : null, chart: now.chart };
+  shapeName = name;
+  hideTip();
+  if (!from.pos || calm || params.get("still")) {
+    morph = null;
+    redrawStill();
+    return;
+  }
+  morph = { from, to: targetShape(name), t: 0 };
+  wake();
+}
+history.scrollRestoration = "manual";  // a reload starts at the first screen
+const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+let flowDim = 1;
+function drawDots(t) {
+  const c = ctxs.dots;
+  clear(c);
+  let to = null;
+  if (morph) {
+    to = morph.to;
+    if (!now.pos || now.pos.length !== 2 * N) now.pos = new Float32Array(2 * N);
+    const f = morph.from;
+    for (let i = 0; i < N; i++) {
+      const e = smooth((t * 1.3 - delay[i]));
+      now.pos[2 * i] = f.pos[2 * i] + (to.pos[2 * i] - f.pos[2 * i]) * e;
+      now.pos[2 * i + 1] = f.pos[2 * i + 1] + (to.pos[2 * i + 1] - f.pos[2 * i + 1]) * e;
+      now.rad[i] = f.rad[i] + (to.rad[i] - f.rad[i]) * e;
+    }
+    now.chart = f.chart + (to.chart - f.chart) * smooth(t);
+  } else {
+    to = targetShape(shapeName);
+    now.pos = to.pos;
+    now.rad = to.rad;
+    now.chart = to.chart;
+  }
+  ctxs.land.canvas.style.opacity = 1 - now.chart;
+  const hl = highlight === null ? -1 : highlight;
+  const pos = now.pos;
+  const rad = now.rad;
+  // batches: large levels last would hide small dots, so draw from large to small
+  for (let lv = 3; lv >= 0; lv--) {
+    const batch = new Array(8);
+    const rings = new Array(8);
+    for (let i = 0; i < N; i++) {
+      if (level[i] !== lv) continue;
+      const x = pos[2 * i];
+      const y = pos[2 * i + 1];
+      const r = rad[i];
+      if (x < -r || y < -r || x > W + r || y > H + r) continue;
+      const g = fuelOf[i];
+      const list = ring[i] ? rings : batch;
+      const p = list[g] || (list[g] = new Path2D());
+      if (r < 1.15 && !ring[i]) {
+        p.rect(x - r * 0.89, y - r * 0.89, r * 1.78, r * 1.78);
+      } else {
+        p.moveTo(x + r, y);
+        p.arc(x, y, r, 0, 2 * Math.PI);
+      }
+    }
+    const a0 = SETTINGS.alphas[lv];
+    const base = (a0 + (0.85 - a0) * now.chart) * flowDim;
+    for (let g = 0; g < 8; g++) {
+      const dim = hl >= 0 && hl !== g;
+      const col = SETTINGS.colours[plants.fuels[g]];
+      if (batch[g]) {
+        c.globalAlpha = dim ? SETTINGS.dimAlpha : hl === g ? Math.max(0.75, base) : base;
+        c.fillStyle = col;
+        c.fill(batch[g]);
+      }
+      if (rings[g]) {
+        c.globalAlpha = dim ? SETTINGS.dimAlpha : 0.75;
+        c.strokeStyle = col;
+        c.lineWidth = 1.1;
+        c.stroke(rings[g]);
+      }
+    }
+  }
+  c.globalAlpha = 1;
+}
+function drawLabels(c, alpha) {
+  const L = layouts[shapeName];
+  if (!L || alpha <= 0) return;
+  c.globalAlpha = alpha;
+  for (const q of L.labels) {
+    c.textAlign = q.align;
+    const both = q.t && q.s;
+    if (q.t) {
+      c.font = "600 " + (q.size || (phone ? 12 : 14)) + FONT;
+      c.fillStyle = "#1f2630";
+      c.fillText(q.t, q.x, q.y);
+    }
+    if (q.s) {
+      c.font = "400 " + (q.size || (phone ? 11 : 13)) + FONT;
+      c.fillStyle = "#505b68";
+      c.fillText(q.s, q.x, q.y + (both ? 16 : 0));
+    }
+  }
+  c.globalAlpha = 1;
+}
+
+// ---------- flows: time ----------
+const clock = { mode: "day", t: 0, play: false, span: null };  // t in days, or in hours from the start of the year
+let cur = null;  // shown flows in GW, gliding to the data
+let curNet = null;
+let offset = null;
+let flowOn = false;
+let flowFade = 0;
+let selected = null;
+const months = {};
+function dayOfHour(h) {
+  let lo = 0;
+  let hi = F.days.length - 1;
+  while (lo < hi) {
+    const m = (lo + hi + 1) >> 1;
+    if (F.first_hour[m] <= h) lo = m; else hi = m - 1;
+  }
+  return lo;
+}
+function loadMonth(m) {
+  if (m < 1 || m > 12 || months[m]) return;
+  months[m] = { state: "loading" };
+  const mm = String(m).padStart(2, "0");
+  const first = F.first_hour[F.days.findIndex((d) => d.slice(5, 7) === mm)];
+  fetch("data/hours_" + mm + ".bin").then((r) => {
+    if (!r.ok) throw new Error(r.status);
+    return r.arrayBuffer();
+  }).then((b) => {
+    months[m] = { state: "ready", first, v: new Int16Array(b) };
+    wake();
+  }).catch(() => { months[m] = null; failed = true; updateClock(); });
+}
+let failed = false;
+function hourRow(h) {
+  const m = +F.days[dayOfHour(h)].slice(5, 7);
+  if (!months[m]) loadMonth(m);
+  if (!months[m] || months[m].state !== "ready") return null;
+  const n = F.borders.length;
+  const k = (h - months[m].first) * n;
+  const out = new Array(n);
+  for (let j = 0; j < n; j++) out[j] = months[m].v[k + j] === -32768 ? null : months[m].v[k + j];
+  return out;
+}
+function rowNow() {
+  return clock.mode === "day" ? F.daily[Math.floor(clock.t)] : hourRow(Math.floor(clock.t));
+}
+function dayNow() {
+  return clock.mode === "day" ? Math.floor(clock.t) : dayOfHour(Math.floor(clock.t));
+}
+const fmtDay = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const fmtHour = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Europe/Brussels" });
+const YEAR0 = Date.UTC(2024, 11, 31, 23);
+let clockKey = "";
+function updateClock() {
+  const key = clock.mode + Math.floor(clock.t) + clock.play + selected + failed + (clock.mode === "hour" && !rowNow());
+  if (key === clockKey) return;
+  clockKey = key;
+  const d = dayNow();
+  $("clockDay").textContent = fmtDay.format(new Date(F.days[d] + "T12:00Z"));
+  if (clock.mode === "day") {
+    $("clockSub").textContent = "Daily average";
+  } else if (!rowNow()) {
+    $("clockSub").textContent = failed ? "Hourly data could not be loaded" : "Loading hours...";
+  } else {
+    const h = YEAR0 + Math.floor(clock.t) * 3600000;
+    $("clockSub").textContent = fmtHour.format(h) + " to " + fmtHour.format(h + 3600000) + ", Central European Time";
+  }
+  $("dayInput").value = d;
+  $("dayInput").setAttribute("aria-valuetext", $("clockDay").textContent);
+  const wholeYear = clock.play && !clock.span;
+  $("play").textContent = wholeYear ? "Pause" : clock.t > 0 && dayNow() < 364 ? "Play from here" : "Play the year";
+  $("hours").textContent = clock.play && clock.span ? "Pause the day" : "This day by hour";
+  drawStrip();
+  drawPanel();
+}
+function setDay(d) {
+  clock.mode = "day";
+  clock.t = d;
+  clock.play = false;
+  clock.span = null;
+  wake();
+}
+function playYear() {
+  if (clock.play && !clock.span) {
+    clock.play = false;
+  } else {
+    const d = dayNow() >= 364 ? 0 : dayNow();
+    const hourly = $("speed").value === "hourly";
+    clock.mode = hourly ? "hour" : "day";
+    clock.t = hourly ? F.first_hour[d] : d;
+    clock.span = null;
+    clock.play = true;
+  }
+  wake();
+}
+function playDay(d, from) {
+  const a = F.first_hour[d];
+  clock.mode = "hour";
+  clock.span = [a, a + F.n_hours[d]];
+  clock.t = a + (from || 0);
+  clock.play = true;
+  wake();
+}
+function tick(dt) {
+  if (!clock.play) return;
+  if (clock.mode === "day") {
+    clock.t += dt * F.days.length / (SETTINGS.yearSeconds[$("speed").value] || SETTINGS.yearSeconds.slow);
+    if (clock.t >= F.days.length) {
+      clock.t = F.days.length - 1;
+      clock.play = false;
+    }
+    return;
+  }
+  const h = Math.floor(clock.t);
+  const m = +F.days[dayOfHour(h)].slice(5, 7);
+  loadMonth(m);
+  if (!clock.span) loadMonth(m + 1);
+  if (!rowNow()) return;  // wait for the file
+  clock.t += dt * (clock.span ? SETTINGS.dayHoursPerSecond : SETTINGS.hourlyPerSecond);
+  const end = clock.span ? clock.span[1] : 8760;
+  if (clock.t >= end) {
+    if (clock.span && step.hours) {
+      clock.t = clock.span[0];  // the story day repeats
+    } else {
+      clock.t = end - 1;
+      clock.play = false;
+    }
+  }
+}
+
+// ---------- flows: drawing ----------
+function lineEnds(j) {
+  const a = ANCHOR_U[F.borders[j].a];
+  const b = ANCHOR_U[F.borders[j].b];
+  const x0 = view.x + view.k * a[0];
+  const y0 = view.y + view.k * a[1];
+  const x1 = view.x + view.k * b[0];
+  const y1 = view.y + view.k * b[1];
+  const len = Math.hypot(x1 - x0, y1 - y0);
+  const g = Math.min(SETTINGS.endGap * lineScale(), len * 0.2) / len;
+  return [x0 + (x1 - x0) * g, y0 + (y1 - y0) * g, x1 - (x1 - x0) * g, y1 - (y1 - y0) * g];
+}
+const ANCHOR_U = {};
+for (const k in ANCHOR) ANCHOR_U[k] = laea(ANCHOR[k][0], ANCHOR[k][1]);
+function lineScale() { return Math.max(0.62, Math.min(1.15, Math.sqrt(baseK * (BOX[2] - BOX[0]) / 620))); }
+function lineWidth(gw) { return (SETTINGS.flowWidthBase + SETTINGS.flowWidthPerGW * gw) * lineScale(); }
+const BOLT = [[-0.2, -1], [0.55, -1], [0.12, -0.12], [0.5, -0.12], [-0.38, 1], [-0.06, 0.18], [-0.48, 0.18]];
+let boltSprite = null;
+function makeBolt() {
+  const s = 48;
+  const o = document.createElement("canvas");
+  o.width = 2 * s;
+  o.height = 2 * s;
+  const c = o.getContext("2d");
+  c.translate(s, s);
+  c.scale(s * 0.74, s * 0.74);
+  c.beginPath();
+  BOLT.forEach((q, j) => { if (j === 0) c.moveTo(q[0], q[1]); else c.lineTo(q[0], q[1]); });
+  c.closePath();
+  c.lineJoin = "round";
+  c.strokeStyle = "rgba(255,255,255,0.9)";
+  c.lineWidth = 0.42;
+  c.stroke();
+  c.fillStyle = SETTINGS.ink;
+  c.fill();
+  return o;
+}
+function drawFlows(c, dt) {
+  if (!boltSprite) boltSprite = makeBolt();
+  const row = rowNow();
+  const f = calm || params.get("still") ? 1 : 1 - Math.exp(-dt / SETTINGS.easeSeconds);
+  if (row) {
+    const net = netFrom(row);
+    for (let j = 0; j < cur.length; j++) cur[j] += ((row[j] === null ? 0 : row[j] / 1000) - cur[j]) * f;
+    for (let i = 0; i < curNet.length; i++) curNet[i] += (net[i] - curNet[i]) * f;
+  }
+  const sc = lineScale();
+  for (let j = 0; j < cur.length; j++) {
+    const gw = Math.abs(cur[j]);
+    if (gw < SETTINGS.flowMinGW) continue;
+    const mine = !selected || F.borders[j].a === selected || F.borders[j].b === selected;
+    const p = lineEnds(j);
+    const dx = p[2] - p[0];
+    const dy = p[3] - p[1];
+    const len = Math.hypot(dx, dy);
+    const w = lineWidth(gw);
+    const show = flowFade * (mine ? 1 : 0.18) * Math.min(1, (gw - SETTINGS.flowMinGW) / 0.05 + 0.3);
+    c.globalAlpha = show;
+    c.strokeStyle = SETTINGS.track;
+    c.lineWidth = w;
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(p[0], p[1]);
+    c.lineTo(p[2], p[3]);
+    c.stroke();
+    const sp = SETTINGS.boltSpacing * sc;
+    if (!calm) offset[j] += Math.sign(cur[j]) * dt * SETTINGS.boltSpeed * sc * Math.min(2, 0.6 + 0.5 * gw);
+    let off = offset[j] % sp;
+    if (off < 0) off += sp;
+    const size = (SETTINGS.boltMin * sc + w * SETTINGS.boltPerWidth) / 0.74;
+    const every = Math.max(1, Math.ceil(size * 1.6 / sp));
+    let n = 0;
+    for (let d = off; d < len; d += sp) {
+      if (n++ % every) continue;
+      const u = d / len;
+      c.globalAlpha = show * 0.97 * Math.min(1, u * 6, (1 - u) * 6);
+      c.drawImage(boltSprite, p[0] + dx * u - size, p[1] + dy * u - size, 2 * size, 2 * size);
+    }
+  }
+  c.globalAlpha = 1;
+}
+
+// coloured edges: one small picture per country, direction and width, made when first needed
+let edgeKey = "";
+let edgeAt = 0;
+function edgeSprite(iso, dir, wide) {
+  const key = iso + dir + wide;
+  if (spriteCache[key] !== undefined) return spriteCache[key];
+  const s = shapes.find((q) => q.iso === iso && q.grid);
+  let x0 = 1e9;
+  let y0 = 1e9;
+  let x1 = -1e9;
+  let y1 = -1e9;
+  for (const poly of s.u) {
+    const a = poly[0];
+    for (let j = 0; j < a.length; j += 2) {
+      x0 = Math.min(x0, a[j]);
+      x1 = Math.max(x1, a[j]);
+      y0 = Math.min(y0, a[j + 1]);
+      y1 = Math.max(y1, a[j + 1]);
+    }
+  }
+  x0 = Math.max(0, Math.floor(drawn.x + drawn.k * x0) - 2);
+  y0 = Math.max(0, Math.floor(drawn.y + drawn.k * y0) - 2);
+  x1 = Math.min(W, Math.ceil(drawn.x + drawn.k * x1) + 2);
+  y1 = Math.min(H, Math.ceil(drawn.y + drawn.k * y1) + 2);
+  if (x1 <= x0 || y1 <= y0) { spriteCache[key] = null; return null; }
+  const o = document.createElement("canvas");
+  o.width = Math.ceil((x1 - x0) * dpr);
+  o.height = Math.ceil((y1 - y0) * dpr);
+  const c = o.getContext("2d");
+  c.setTransform(dpr, 0, 0, dpr, -x0 * dpr, -y0 * dpr);
+  c.clip(paths[iso], "evenodd");
+  c.lineJoin = "round";
+  c.strokeStyle = dir > 0 ? SETTINGS.exportBand : SETTINGS.importBand;
+  c.globalAlpha = SETTINGS.bandAlpha;
+  const px = [6.5, 10, 14][wide] * (phone ? 0.62 : 1);
+  for (const q of [1, 0.7, 0.4]) {
+    c.lineWidth = 2 * q * px;
+    c.stroke(paths[iso]);
+  }
+  c.globalAlpha = 0.95;
+  c.strokeStyle = dir > 0 ? SETTINGS.exportLine : SETTINGS.importLine;
+  c.lineWidth = phone ? 1.7 : 2.2;
+  c.stroke(paths[iso]);
+  spriteCache[key] = { o, x: x0, y: y0, w: o.width / dpr, h: o.height / dpr };
+  return spriteCache[key];
+}
+function drawEdges(time) {
+  // opacity follows the net flow, so a country fades through white when it changes direction
+  const st = F.countries.map((c, i) => {
+    const v = curNet[i];
+    const m = Math.abs(v);
+    return { id: c.id, dir: Math.sign(v), a: Math.round(10 * Math.min(1, Math.max(0, (m - SETTINGS.balancedGW) / 0.5 + 0.2)) * (m > SETTINGS.balancedGW ? 1 : 0)) / 10, w: m > 6 ? 2 : m > 2 ? 1 : 0 };
+  });
+  const fade = Math.round(flowFade * 10) / 10;
+  const key = fade + st.map((q) => q.dir * q.a + "/" + q.w).join();
+  if (key === edgeKey || time - edgeAt < 60) return;
+  edgeKey = key;
+  edgeAt = time;
+  const c = ctxs.edge;
+  clear(c);
+  if (fade <= 0) return;
+  for (const q of st) {
+    if (!q.a) continue;
+    const s = edgeSprite(q.id, q.dir, q.w);
+    if (!s) continue;
+    c.globalAlpha = q.a * fade;
+    c.drawImage(s.o, s.x, s.y, s.w, s.h);
+  }
+  c.globalAlpha = 1;
+}
+
+// ---------- the loop: runs only when something moves ----------
+let running = false;
+let last = 0;
+let fly = null;
+let costs = [];
+let onScreen = true;
+function wake() {
+  if (running || !plants) return;
+  running = true;
+  last = performance.now();
+  requestAnimationFrame(frame);
+}
+function frame(time) {
+  const t0 = performance.now();
+  const dt = Math.min(0.1, Math.max(0, (time - last) / 1000));
+  last = time;
+  let busy = false;
+  if (fly) {
+    fly.t = Math.min(1, fly.t + dt / 0.9);
+    const e = smooth(fly.t);
+    const k = fly.a.k * Math.pow(fly.b.k / fly.a.k, e);
+    const q = fly.a.k === fly.b.k ? e : (k - fly.a.k) / (fly.b.k - fly.a.k);
+    const ca = [(W / 2 - fly.a.x) / fly.a.k, (H / 2 - fly.a.y) / fly.a.k];
+    const cb = [(W / 2 - fly.b.x) / fly.b.k, (H / 2 - fly.b.y) / fly.b.k];
+    const z = q * fly.b.k / k;
+    const cx = ca[0] + (cb[0] - ca[0]) * z;
+    const cy = ca[1] + (cb[1] - ca[1]) * z;
+    view = { k, x: W / 2 - k * cx, y: H / 2 - k * cy };
+    if (fly.t >= 1) {
+      view = fly.b;
+      fly = null;
+      clearTimeout(redrawTimer);
+      redrawStill();
+    } else {
+      if (!morph) slideStill();
+      busy = true;
+    }
+    touchMode();
+  }
+  if (morph) {
+    morph.t += dt / SETTINGS.morphSeconds;
+    if (morph.t >= 1) {
+      morph = null;
+      redrawStill();
+    } else {
+      drawDots(morph.t);
+    }
+    busy = busy || !!morph;
+  }
+  const want = flowOn ? 1 : 0;
+  const before = flowFade;
+  if (flowFade !== want) {
+    const s = calm || params.get("still") ? 1 : dt / 0.6;
+    flowFade = want > flowFade ? Math.min(want, flowFade + s) : Math.max(want, flowFade - s);
+    busy = true;
+  }
+  const dim = 1 - (1 - SETTINGS.flowDotAlpha) * flowFade;
+  if (Math.abs(dim - flowDim) > 0.001) {
+    flowDim = dim;
+    if (!morph && (flowFade === want || Math.floor(flowFade * 5) !== Math.floor(before * 5))) drawDots(1);
+  }
+  const c = ctxs.flow;
+  clear(c);
+  if (flowFade > 0) {
+    tick(dt);
+    drawFlows(c, dt);
+    drawEdges(time);
+    updateClock();
+    busy = busy || !calm || clock.play;
+  } else if (edgeKey !== "off") {
+    clear(ctxs.edge);
+    edgeKey = "off";
+  }
+  if (shapeName !== "map") drawLabels(c, morph ? Math.max(0, (morph.t - 0.7) / 0.3) : 1);
+  costs.push(performance.now() - t0);
+  if (costs.length === 240) {
+    costs.sort((a, b) => a - b);
+    console.log("drawing per frame: median " + costs[120].toFixed(1) + " ms, slowest 5% " + costs[228].toFixed(1) + " ms");
+    costs = [];
+  }
+  running = busy && onScreen && !document.hidden;
+  if (running) requestAnimationFrame(frame);
+}
+function flyTo(v) {
+  if (Math.abs(v.k - view.k) < 1e-6 && Math.abs(v.x - view.x) < 0.5 && Math.abs(v.y - view.y) < 0.5) return;
+  hideTip();
+  if (calm || params.get("still")) {
+    view = v;
+    redrawStill();
+    touchMode();
+  } else {
+    fly = { a: { ...view }, b: v, t: 0 };
+  }
+  wake();
+}
+
+// ---------- steps of the story ----------
+function enter(el) {
+  if (step.el === el) return;
+  const s = el.dataset;
+  const was = step.name;
+  step = { el, name: s.step, fly: s.fly, hours: !!s.hours };
+  $("where").innerHTML = "<small>Screen " + (stepNumber() + 1) + " of " + all.length + "</small>" + STEP_NAMES[stepNumber()];
+  $("prev").disabled = stepNumber() === 0;
+  $("next").disabled = stepNumber() === all.length - 1;
+  const flowing = s.step === "flow" || s.step === "explore";
+  const mapLike = flowing || s.step === "map";
+  if (s.step !== "explore" && selected) select(null);
+  flowOn = flowing;
+  home = viewFor("all");
+  morphToStep(mapLike ? "map" : s.step, s.fly);
+  if (s.step === "flow") {
+    const d = F.days.indexOf(s.day);
+    if (s.hours && !calm) playDay(d, 9); else setDay(d);
+  }
+  if (s.step === "explore") {
+    if (was !== "explore") setDay(params.get("day") ? Math.max(0, F.days.indexOf(params.get("day"))) : 0);
+    if (!calm && !params.get("still") && !params.get("day")) playYear();
+  }
+  $("clock").classList.toggle("hide", !flowing);
+  $("bar").classList.toggle("hide", s.step !== "explore");
+  $("zoom").classList.toggle("hide", !(s.step === "explore" || s.step === "map"));
+  clockKey = "";
+  if (flowing) updateClock();
+  drawPanel();
+  drawStrip();
+  wake();
+}
+function morphToStep(name, flyName) {
+  const v = viewFor(flyName);
+  if (name !== "map") {
+    morphTo(name);
+    return;
+  }
+  if (shapeName !== "map") {
+    // dots fly back to where the map will be
+    view = v;
+    clearTimeout(redrawTimer);
+    fly = null;
+    const m = shapeName;
+    morphTo("map");
+    if (morph) {
+      drawStillLand();
+    } else if (m !== "map") {
+      redrawStill();
+    }
+    touchMode();
+    return;
+  }
+  if (!now.pos) {
+    view = v;
+    redrawStill();
+  } else {
+    flyTo(v);
+  }
+}
+function drawStillLand() {
+  const keep = morph;
+  morph = keep || {};
+  redrawStill();
+  morph = keep;
+}
+const all = [...document.querySelectorAll(".step")];
+const STEP_NAMES = ["The map", "By type", "By decade", "By country", "28 August", "The storm", "The blackout", "Explore"];
+const stepNumber = () => all.indexOf(step.el);
+function goTo(i, glide) {
+  if (!all[i]) return;
+  const r = all[i].getBoundingClientRect();
+  const top = i === 0 ? 0 : i === all.length - 1 ? r.top + scrollY : r.top + scrollY + (r.height - innerHeight) / 2;
+  scrollTo({ top, behavior: glide && !calm ? "smooth" : "instant" });
+}
+function watchSteps() {
+  const pick = () => {
+    const mid = innerHeight * (phone ? 0.72 : 0.55);
+    let best = all[0];
+    for (const el of all) if (el.getBoundingClientRect().top <= mid) best = el;
+    if (best.dataset.step === "explore" && best.getBoundingClientRect().top > innerHeight * 0.45) best = all[all.length - 2];
+    enter(best);
+  };
+  let queued = false;
+  addEventListener("scroll", () => {
+    hideTip();
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; pick(); });
+  }, { passive: true });
+  new IntersectionObserver((e) => {
+    onScreen = e[0].isIntersecting;
+    if (onScreen) wake();
+  }).observe($("stage"));
+  const want = params.get("step");
+  goTo(want !== null && all[+want] ? +want : 0);
+  pick();
+}
+$("skip").onclick = () => document.querySelector(".step.last").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+addEventListener("resize", () => { if (plants) resize(); });
+
+// ---------- legend ----------
+function buildLegend() {
+  const box = $("legend");
+  for (const f of ["hydro", "gas", "wind", "solar", "oil", "bio_geo", "nuclear", "coal"]) {
+    const b = document.createElement("button");
+    b.innerHTML = `<i style="background:${SETTINGS.colours[f]}"></i>`;
+    b.append(SETTINGS.names[f]);
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => {
+      const g = plants.fuels.indexOf(f);
+      highlight = highlight === g ? null : g;
+      [...box.querySelectorAll("button[aria-pressed]")].forEach((q) => q.setAttribute("aria-pressed", q === b && highlight !== null ? "true" : "false"));
+      hitGrid = null;
+      if (!morph) drawDots(1);
+      wake();
+    };
+    box.append(b);
+  }
+  const k = document.createElement("div");
+  k.className = "key";
+  k.textContent = "Click one to highlight it. Dot area = capacity, ring = standby.";
+  box.append(k);
+  const nav = document.createElement("div");
+  nav.id = "nav";
+  nav.innerHTML = '<button id="prev" aria-label="Previous screen">Back</button><span id="where"></span><button id="next" aria-label="Next screen">Next</button>';
+  box.append(nav);
+  $("prev").onclick = () => goTo(stepNumber() - 1, true);
+  $("next").onclick = () => goTo(stepNumber() + 1, true);
+}
+
+// ---------- all days: a calendar in the side column, a strip on phones ----------
+const CAL = { left: 30, bottom: 24 };  // room for month names and the colour key
+const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+function mix(a, b, t) {
+  const p = rgbOf(a);
+  const q = rgbOf(b);
+  return "rgb(" + p.map((v, i) => Math.round(v + (q[i] - v) * t)).join() + ")";
+}
+function calColour(v, lo, hi) {
+  if (!selected) return mix("#e3e9ed", "#2b3948", (v - lo) / (hi - lo));
+  const m = Math.max(Math.abs(lo), Math.abs(hi));
+  return mix("#eef1f3", v >= 0 ? SETTINGS.exportLine : SETTINGS.importLine, Math.pow(Math.abs(v) / m, 0.8));
+}
+function drawCalendar(c, w, h, v) {
+  const cw = (w - CAL.left) / 31;
+  const ch = (h - CAL.bottom) / 12;
+  const lo = Math.min(...v);
+  const hi = Math.max(...v);
+  c.font = "400 12" + FONT;
+  c.textAlign = "left";
+  MONTHS.forEach((m, k) => {
+    c.fillStyle = "#505b68";
+    c.fillText(m, 0, ch * k + ch / 2 + 4);
+  });
+  const box = (i) => [CAL.left + (+F.days[i].slice(8) - 1) * cw, (+F.days[i].slice(5, 7) - 1) * ch];
+  for (let i = 0; i < v.length; i++) {
+    const p = box(i);
+    c.fillStyle = calColour(v[i], lo, hi);
+    c.fillRect(p[0] + 0.5, p[1] + 0.5, cw - 1, ch - 1.5);
+  }
+  const p = box(dayNow());
+  c.strokeStyle = "#ffffff";
+  c.lineWidth = 4;
+  c.strokeRect(p[0], p[1], cw, ch - 0.5);
+  c.strokeStyle = "#1f2630";
+  c.lineWidth = 2;
+  c.strokeRect(p[0], p[1], cw, ch - 0.5);
+  // colour key
+  const m = Math.max(Math.abs(lo), Math.abs(hi));
+  const a = selected ? -m : lo;
+  const b = selected ? m : hi;
+  const x0 = CAL.left + 62;
+  const x1 = w - 62;
+  for (let x = x0; x < x1; x++) {
+    c.fillStyle = calColour(a + (b - a) * (x - x0) / (x1 - x0), lo, hi);
+    c.fillRect(x, h - 12, 1.5, 9);
+  }
+  c.fillStyle = "#505b68";
+  c.textAlign = "right";
+  c.fillText(selected ? fmtGW(-m) : Math.round(lo) + " GW", x0 - 6, h - 3);
+  c.textAlign = "left";
+  c.fillText(selected ? fmtGW(m) : Math.round(hi) + " GW", x1 + 6, h - 3);
+}
+function dayAt(e) {
+  const r = $("strip").getBoundingClientRect();
+  const x = e.clientX - r.left;
+  const y = e.clientY - r.top;
+  if (phone) return Math.max(0, Math.min(364, Math.floor(x / r.width * 365)));
+  const m = Math.max(0, Math.min(11, Math.floor(y / ((r.height - CAL.bottom) / 12))));
+  const last = new Date(Date.UTC(2025, m + 1, 0)).getUTCDate();
+  const d = Math.max(1, Math.min(last, Math.floor((x - CAL.left) / ((r.width - CAL.left) / 31)) + 1));
+  return Math.round((Date.UTC(2025, m, d) - Date.UTC(2025, 0, 1)) / 86400000);
+}
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function drawStrip() {
+  if (step.name !== "explore" || !F) return;
+  const box = $("strip");
+  const w = box.clientWidth;
+  const h = box.clientHeight;
+  if (!w) return;
+  const cv = $("cvStrip");
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    cv.style.width = w + "px";
+    cv.style.height = h + "px";
+  }
+  const c = cv.getContext("2d");
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.clearRect(0, 0, w, h);
+  const n = F.days.length;
+  const bw = w / n;
+  const v = selected ? dailyNet[selected] : F.total;
+  const sel = selected && F.countries[cIndex[selected]];
+  if (!phone) {
+    $("stripTitle").innerHTML = sel ? `${sel.name}: <span class="exp">net export</span>, <span class="imp">net import</span>` : "Power crossing all borders, day by day";
+    drawCalendar(c, w, h, v);
+    return;
+  }
+  const top = 2;
+  const bottom = h - 15;
+  const hi = Math.max(0, ...v);
+  const lo = Math.min(0, ...v);
+  const y = (q) => top + (hi - q) / (hi - lo) * (bottom - top);
+  const d = dayNow();
+  for (let i = 0; i < n; i++) {
+    c.fillStyle = selected ? (v[i] >= 0 ? SETTINGS.exportBand : SETTINGS.importBand) : "#94a1ad";
+    const a = y(Math.max(0, v[i]));
+    c.fillRect(i * bw, a, Math.max(0.8, bw - (bw > 3 ? 0.8 : 0.2)), Math.max(0.8, y(Math.min(0, v[i])) - a));
+  }
+  c.fillStyle = "#1f2630";
+  c.fillRect(Math.min(w - 2, (d + 0.5) * bw - 1), 0, 2, h - 13);
+  c.font = "400 " + 11 + FONT;
+  c.fillStyle = "#505b68";
+  c.textAlign = "left";
+  const names = w < 420 ? "JFMAMJJASOND".split("") : MONTHS;
+  F.days.forEach((s, i) => { if (s.endsWith("-01")) c.fillText(names[+s.slice(5, 7) - 1], i * bw + 1, h - 2); });
+  $("stripTitle").innerHTML = sel ? `${sel.name}, each day: <span class="exp">net export</span> or <span class="imp">net import</span>, ${fmtGW(lo)} to ${fmtGW(hi)}` : `Power crossing all borders, each day: ${Math.round(Math.min(...v))} to ${Math.round(hi)} GW`;
+}
+const fmtGW = (v) => (Math.abs(v) < 0.05 ? "0" : (v > 0 ? "+" : "\u2212") + Math.abs(v).toFixed(1)) + " GW";
+let press = null;
+$("strip").addEventListener("pointerdown", (e) => {
+  press = { day: dayAt(e), moved: false };
+  $("strip").setPointerCapture(e.pointerId);
+  hideTip();
+});
+$("strip").addEventListener("pointermove", (e) => {
+  const d = dayAt(e);
+  if (press) {
+    if (d !== press.day) press.moved = true;
+    if (press.moved && (d !== dayNow() || clock.mode === "hour")) setDay(d);
+    return;
+  }
+  if (e.pointerType !== "mouse") return;
+  const v = selected ? dailyNet[selected][d] : F.total[d];
+  const r = cvs.flow.getBoundingClientRect();
+  showTip(e.clientX - r.left, e.clientY - r.top, `<b>${fmtDay.format(new Date(F.days[d] + "T12:00Z"))}</b><br>${selected ? (v >= 0 ? "Net export " : "Net import ") + Math.abs(v).toFixed(1) : v.toFixed(0)} GW<br><small>Click to play it by hour</small>`);
+});
+$("strip").addEventListener("pointerup", (e) => {
+  if (press && !press.moved) {
+    if (calm) setDay(press.day); else playDay(press.day);
+  }
+  press = null;
+});
+$("strip").addEventListener("pointercancel", () => { press = null; });
+$("strip").addEventListener("pointerleave", hideTip);
+$("dayInput").addEventListener("input", (e) => setDay(+e.target.value));
+$("play").onclick = playYear;
+$("hours").onclick = () => {
+  if (clock.play && clock.span) {
+    clock.play = false;
+    wake();
+  } else if (clock.span && clock.t < clock.span[1] - 1) {
+    clock.play = true;
+    wake();
+  } else {
+    playDay(dayNow());
+  }
+};
+$("speed").onchange = () => {
+  if (clock.play && !clock.span) {
+    clock.play = false;
+    playYear();
+  }
+};
+
+// ---------- country panel ----------
+function select(id) {
+  selected = id === "LU" ? "DE" : id;
+  clockKey = "";
+  if (step.name === "explore") updateClock();
+  wake();
+}
+function drawPanel() {
+  const p = $("panel");
+  if (step.name !== "explore") {
+    p.classList.add("hide");
+    return;
+  }
+  p.classList.remove("hide");
+  p.classList.toggle("intro", !selected);
+  const row = rowNow();
+  if (!selected) {
+    p.innerHTML = '<h2>The year 2025 at the borders</h2><p>Click a <b>country</b> to see its own year. Click a <b>day</b> to play it hour by hour, or drag across the days.</p><p><span class="exp">Brown edge</span>: exporting. <span class="imp">Blue edge</span>: importing. Wider band: more power.</p><button id="again">Back to the first screen</button>';
+    $("again").onclick = () => goTo(0);
+    return;
+  }
+  const c = F.countries[cIndex[selected]];
+  const list = [];
+  if (row) {
+    F.borders.forEach((b, j) => {
+      if (b.a !== selected && b.b !== selected) return;
+      const other = F.countries[cIndex[b.a === selected ? b.b : b.a]].name;
+      list.push([other, row[j] === null ? null : (b.a === selected ? 1 : -1) * row[j] / 1000]);
+    });
+    list.sort((a, b) => Math.abs(b[1] || 0) - Math.abs(a[1] || 0));
+  }
+  const net = row ? netFrom(row)[cIndex[selected]] : 0;
+  const cls = net >= 0 ? "exp" : "imp";
+  if (phone) {
+    p.innerHTML = `<h2>${c.name}: <span class="${cls}">${fmtGW(net)}</span><button id="back" aria-label="Show all countries">Close</button></h2><p>${list.slice(0, 3).filter((q) => q[1] !== null).map((q) => (q[1] >= 0 ? "to " : "from ") + q[0] + " " + Math.abs(q[1]).toFixed(1)).join(", ")}</p>`;
+    p.style.bottom = $("bar").offsetHeight + 14 + "px";
+    $("back").onclick = () => select(null);
+    return;
+  }
+  // as many neighbours as fit under the calendar
+  const free = H - 32 - $("clock").offsetHeight - $("bar").offsetHeight - 16 - 104;
+  const shown = Math.max(3, Math.min(12, Math.floor(free / 21)));
+  p.innerHTML = `<h2>${c.name}: <span class="${cls}">${fmtGW(net)}</span><button id="back" aria-label="Show all countries">Close</button></h2><table>${list.slice(0, shown).map((q) => `<tr><td>${q[1] === null ? "" : q[1] >= 0 ? "to " : "from "}${q[0]}</td><td>${q[1] === null ? "no data" : Math.abs(q[1]).toFixed(2) + " GW"}</td></tr>`).join("")}</table><p style="margin:7px 0 0">Year: net ${c.net_twh >= 0 ? "export" : "import"} ${Math.abs(c.net_twh).toFixed(1)} TWh${c.note ? ", " + c.note.replace(" together", "") : ""}</p>`;
+  $("back").onclick = () => select(null);
+}
+
+// ---------- pointer: hover, click, drag, zoom ----------
+let hitGrid = null;
+function plantAt(x, y) {
+  if (!hitGrid) {
+    hitGrid = new Map();
+    for (let i = 0; i < N; i++) {
+      if (highlight !== null && fuelOf[i] !== highlight) continue;
+      const key = Math.floor(now.pos[2 * i] / 24) + "," + Math.floor(now.pos[2 * i + 1] / 24);
+      const l = hitGrid.get(key);
+      if (l) l.push(i); else hitGrid.set(key, [i]);
+    }
+  }
+  let best = -1;
+  let score = 1e9;
+  const gx = Math.floor(x / 24);
+  const gy = Math.floor(y / 24);
+  for (let a = -1; a <= 1; a++) {
+    for (let b = -1; b <= 1; b++) {
+      for (const i of hitGrid.get(gx + a + "," + (gy + b)) || []) {
+        const d = Math.hypot(now.pos[2 * i] - x, now.pos[2 * i + 1] - y);
+        if (d > now.rad[i] + 5) continue;
+        const s = d - now.rad[i] * 0.5;
+        if (s < score) { score = s; best = i; }
+      }
+    }
+  }
+  return best;
+}
+function lineAt(x, y) {
+  let best = -1;
+  let dBest = 9;
+  for (let j = 0; j < cur.length; j++) {
+    if (Math.abs(cur[j]) < SETTINGS.flowMinGW) continue;
+    const p = lineEnds(j);
+    const dx = p[2] - p[0];
+    const dy = p[3] - p[1];
+    const u = Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy)));
+    const d = Math.hypot(p[0] + dx * u - x, p[1] + dy * u - y) - lineWidth(Math.abs(cur[j])) / 2;
+    if (d < dBest) { dBest = d; best = j; }
+  }
+  return best;
+}
+function countryAt(x, y) {
+  const c = ctxs.land;
+  c.save();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  let hit = null;
+  for (const id in paths) if (c.isPointInPath(paths[id], x, y, "evenodd")) { hit = id; break; }
+  c.restore();
+  return hit;
+}
+function showTip(x, y, html) {
+  const t = $("tip");
+  t.innerHTML = html;
+  t.style.display = "block";
+  const w = t.offsetWidth;
+  const h = t.offsetHeight;
+  t.style.left = Math.min(W - w - 8, Math.max(8, x + 14 + w > W ? x - w - 14 : x + 14)) + "px";
+  t.style.top = Math.max(8, y - h - 12 < 8 ? y + 16 : y - h - 12) + "px";
+}
+function hideTip() { $("tip").style.display = "none"; }
+function describe(x, y) {
+  if (morph || fly) return hideTip();
+  if (flowOn && step.el) {
+    const j = lineAt(x, y);
+    const row = rowNow();
+    if (j >= 0 && row && row[j] !== null) {
+      const b = F.borders[j];
+      const from = F.countries[cIndex[row[j] >= 0 ? b.a : b.b]].name;
+      const to = F.countries[cIndex[row[j] >= 0 ? b.b : b.a]].name;
+      return showTip(x, y, `<b>${from} to ${to}</b><br>${Math.abs(row[j]).toLocaleString("en-GB")} MW${b.note ? "<br><small>" + b.note + "</small>" : ""}`);
+    }
+    const id = countryAt(x, y);
+    if (id && row) {
+      const net = netFrom(row)[cIndex[id]];
+      const name = id === "LU" ? "Luxembourg (counted with Germany)" : F.countries[cIndex[id]].name;
+      return showTip(x, y, `<b>${name}</b><br>${Math.abs(net) < 0.05 ? "balanced" : (net > 0 ? "exporting " : "importing ") + Math.abs(net).toFixed(1) + " GW net"}`);
+    }
+    return hideTip();
+  }
+  const i = plantAt(x, y);
+  if (i < 0) return hideTip();
+  const f = SETTINGS.names[plants.fuels[fuelOf[i]]].replace("Solar farms", "Solar farm");
+  const mw = area[i] >= 10 ? Math.round(area[i]).toLocaleString("en-GB") : area[i].toFixed(1);
+  const name = plants.names[i] || f;
+  const yr = plants.y[i] ? (plants.u[i] > 1 ? "since " : "") + plants.y[i] : "year unknown";
+  const country = F.countries[cIndex[plants.countries[plants.c[i]]]].name;
+  const tip = document.createElement("div");
+  const b = document.createElement("b");
+  b.textContent = name;
+  tip.append(b);
+  showTip(x, y, tip.innerHTML + `<br>${plants.names[i] ? f + ", " : ""}${mw} MW, ${country}<br><small>${yr}${plants.u[i] > 1 ? ", " + plants.u[i] + " units" : ""}${ring[i] ? ", on standby" : ""}</small>`);
+}
+const canZoom = () => shapeName === "map" && !morph;
+function touchMode() { cvs.flow.classList.toggle("zoomed", view.k > home.k * 1.02 && canZoom()); }
+function zoomAt(x, y, f, glide) {
+  if (!canZoom()) return;
+  const k = Math.min(home.k * SETTINGS.maxZoom, Math.max(home.k, view.k * f));
+  const r = k / view.k;
+  const v = clampView({ k, x: x - (x - view.x) * r, y: y - (y - view.y) * r });
+  if (glide) {
+    flyTo(v);
+  } else {
+    fly = null;
+    view = v;
+    slideStill();
+    touchMode();
+    wake();
+  }
+}
+const centre = () => { const s = insets(); return [(s.l + W - s.r) / 2, (s.t + H - s.b) / 2]; };
+$("zin").onclick = () => zoomAt(...centre(), 1.8, true);
+$("zout").onclick = () => zoomAt(...centre(), 1 / 1.8, true);
+document.querySelectorAll("#zoom [data-fly]").forEach((b) => { b.onclick = () => { if (canZoom()) flyTo(viewFor(b.dataset.fly)); }; });
+const fingers = new Map();
+let drag = null;
+const at = (e) => { const r = cvs.flow.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cvs.flow.addEventListener("pointerdown", (e) => {
+  fingers.set(e.pointerId, at(e));
+  const p = at(e);
+  drag = { x: p[0], y: p[1], view: { ...view }, moved: false, time: performance.now() };
+  if (fingers.size === 2) {
+    const [a, b] = [...fingers.values()];
+    drag.gap = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    drag.moved = true;
+  }
+  if (e.pointerType === "mouse" || cvs.flow.classList.contains("zoomed")) cvs.flow.setPointerCapture(e.pointerId);
+});
+cvs.flow.addEventListener("pointermove", (e) => {
+  const p = at(e);
+  if (!fingers.has(e.pointerId)) {
+    if (e.pointerType === "mouse") describe(p[0], p[1]);
+    return;
+  }
+  fingers.set(e.pointerId, p);
+  if (!canZoom() || !drag) return;
+  if (fingers.size === 2 && drag.gap) {
+    const [a, b] = [...fingers.values()];
+    const gap = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, gap / drag.gap);
+    drag.gap = gap;
+    return;
+  }
+  const dx = p[0] - drag.x;
+  const dy = p[1] - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+  drag.moved = true;
+  hideTip();
+  if (view.k <= home.k * 1.001) return;
+  fly = null;
+  cvs.flow.classList.add("dragging");
+  view = clampView({ k: view.k, x: drag.view.x + dx, y: drag.view.y + dy });
+  slideStill();
+  wake();
+});
+function lift(e) {
+  const p = at(e);
+  const tap = drag && !drag.moved && e.type === "pointerup" && performance.now() - drag.time < 600;
+  fingers.delete(e.pointerId);
+  cvs.flow.classList.remove("dragging");
+  if (fingers.size === 0) drag = null; else drag = { x: [...fingers.values()][0][0], y: [...fingers.values()][0][1], view: { ...view }, moved: true };
+  if (!tap) return;
+  if (step.name === "explore") {
+    const id = countryAt(p[0], p[1]);
+    if (id) select(id === selected || (id === "LU" && selected === "DE") ? null : id); else if (selected) select(null);
+  }
+  if (e.pointerType !== "mouse") describe(p[0], p[1]);
+}
+cvs.flow.addEventListener("pointerup", lift);
+cvs.flow.addEventListener("pointercancel", lift);
+cvs.flow.addEventListener("pointerleave", hideTip);
+cvs.flow.addEventListener("dblclick", (e) => { const p = at(e); zoomAt(p[0], p[1], 2, true); });
+cvs.flow.addEventListener("wheel", (e) => {
+  if (!e.ctrlKey && !e.metaKey) return;  // the plain wheel scrolls the page
+  e.preventDefault();
+  const p = at(e);
+  zoomAt(p[0], p[1], Math.exp(-e.deltaY * 0.004));
+}, { passive: false });
+cvs.flow.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
+document.fonts.ready.then(load);
+</script>
+</body>
+</html>

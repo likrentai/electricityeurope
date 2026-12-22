@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A year of electricity across Europe's borders: case study</title>
+<meta name="description" content="A case study of the electricity that crossed 71 borders in Europe in every hour of 2025, and of the 34,000 power plant sites behind it, with an animated map and eight Python notebooks.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* Fonts are stored next to this page (docs/fonts), both under the SIL Open Font License. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --ink: #262521;        /* body text */
+  --muted: #625d52;      /* captions and notes */
+  --wire: #d9c9a0;       /* the power line in the margin */
+  --head: #5f450f;       /* headings: dark bronze */
+  --export: #9a5b13;     /* net export, as on the page */
+  --import: #31557f;     /* net import */
+  --paper: #ffffff;
+  --rule: #ece7da;
+  --sans: "Bricolage Grotesque", "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 19px; line-height: 1.6; }
+a { color: var(--head); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--import); outline-offset: 2px; border-radius: 2px; }
+b { font-weight: 600; }
+
+/* ---------- Opening ---------- */
+.opening { max-width: 1080px; margin: 0 auto; padding: 56px 24px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 44px; align-items: start; }
+.opening h1 { font-family: var(--sans); font-weight: 700; font-size: 3.0rem; line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 18px; color: var(--head); }
+.answer { font-family: var(--sans); font-weight: 600; font-size: 1.4rem; line-height: 1.3; color: var(--ink); margin: 0 0 14px; max-width: 30em; }
+.standfirst { font-size: 1.2rem; line-height: 1.5; margin: 0 0 22px; max-width: 34em; }
+.byline { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; color: var(--muted); margin: 0 0 14px; }
+.links { list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-weight: 600; font-size: 0.95rem; }
+.links li { margin: 6px 0; }
+.lead { margin: 0; }
+.lead img { display: block; width: 100%; height: auto; border-radius: 3px; }
+figcaption { font-size: 0.88rem; line-height: 1.45; color: var(--muted); margin-top: 8px; font-style: italic; }
+
+/* ---------- The margin: a thin power line with a pylon at each section and a bolt at each finding ---------- */
+.line { max-width: 1080px; margin: 0 auto; padding: 8px 24px 64px; }
+.line-inner { position: relative; padding-left: 64px; max-width: 820px; margin-left: -64px; }   /* the trail sits in the margin, so text lines up with the title */
+.line-inner::before { content: ""; position: absolute; left: 12px; top: 18px; bottom: 30px; width: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='160' viewBox='0 0 16 160'%3E%3Cg fill='none' stroke='%23d9c9a0' stroke-width='1.4'%3E%3Cpath d='M3 0 C6 50 6 110 3 160'/%3E%3Cpath d='M13 0 C10 50 10 110 13 160'/%3E%3C/g%3E%3C/svg%3E") repeat-y; }
+section { position: relative; margin-top: 48px; }
+h2 { font-family: var(--sans); font-weight: 700; font-size: 1.6rem; line-height: 1.2; color: var(--head); margin: 0 0 12px; position: relative; }
+h3 { font-family: var(--sans); font-weight: 600; font-size: 1.2rem; line-height: 1.3; margin: 34px 0 6px; position: relative; color: var(--ink); }
+h2::before { content: ""; position: absolute; left: -64px; top: -8px; width: 40px; height: 46px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Crect width='40' height='46' fill='white'/%3E%3Cg fill='none' stroke='%235f450f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 2 L15 16 L10 44 M20 2 L25 16 L30 44 M15 16 H25 M13 27 H27 M15 16 L27 27 M25 16 L13 27 M13 27 L30 44 M27 27 L10 44'/%3E%3Cpath d='M6 11 H34 M3 19 H37 M6 11 V14 M34 11 V14 M3 19 V22 M37 19 V22'/%3E%3C/g%3E%3C/svg%3E") no-repeat; }
+h3::before { content: ""; position: absolute; left: -56px; top: -3px; width: 24px; height: 32px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M9 2 H18 L13.2 13 H18 L8 30 L11 18 H6 Z' fill='%23b8701c' stroke='white' stroke-width='3' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E") no-repeat; }
+p { margin: 0 0 14px; max-width: 40em; }
+.figure-line { font-family: var(--sans); margin: 4px 0 10px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.figure-line b { font-weight: 700; font-size: 2.1rem; line-height: 1; color: var(--head); }
+.figure-line span { font-weight: 600; font-size: 0.95rem; color: var(--muted); max-width: 36em; }
+ul.plain { margin: 0 0 14px; padding-left: 1.1em; max-width: 40em; }
+ul.plain li { margin: 6px 0; }
+.wide { margin: 18px 0 8px; }
+.wide img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.wide.chart img { border: 1px solid var(--rule); border-radius: 0; }
+.wide.chart { max-width: 760px; }
+table { border-collapse: collapse; font-family: var(--sans); font-size: 0.92rem; margin: 8px 0 16px; }
+th, td { text-align: left; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+.exp { color: var(--export); font-weight: 600; }
+.imp { color: var(--import); font-weight: 600; }
+.terminus { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+
+/* ---------- Narrow screens ---------- */
+@media screen and (max-width: 1240px) {
+  .line-inner { margin-left: 0; }   /* not enough room to hang the line in the margin */
+}
+@media screen and (max-width: 900px) {
+  .opening { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; }
+  .opening h1 { font-size: 2.4rem; }
+  .lead { max-width: 560px; }
+}
+@media screen and (max-width: 560px) {
+  body { font-size: 18px; }
+  .opening, .line { padding-left: 16px; padding-right: 16px; }
+  .opening h1 { font-size: 2.05rem; }
+  .answer { font-size: 1.22rem; }
+  .line-inner { padding-left: 38px; }
+  .line-inner { padding-left: 42px; }
+  .line-inner::before { left: 4px; }
+  h2::before { left: -46px; transform: scale(0.8); }
+  h3::before { left: -42px; transform: scale(0.8); }
+  table { font-size: 0.85rem; }
+  th, td { padding-right: 10px; }
+}
+
+/* ---------- PDF and printing ---------- */
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+@media print {
+  body { font-size: 10pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: var(--ink); text-decoration: none; }
+  .opening { grid-template-columns: minmax(0, 1fr) 78mm; gap: 7mm; padding: 0 0 4mm; max-width: none; }
+  .opening h1 { font-size: 24pt; }
+  .answer { font-size: 12.5pt; }
+  .standfirst { font-size: 11pt; }
+  .web-link { display: none; }
+  .line { padding: 0; max-width: none; }
+  .line-inner { max-width: none; margin-left: 0; padding-left: 12mm; }
+  .line-inner::before { left: 1.6mm; }
+  section { margin-top: 4mm; }
+  p, ul.plain li { orphans: 3; widows: 3; }
+  h2 { font-size: 15pt; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin-top: 4mm; break-after: avoid; }
+  h2::before { left: -11.9mm; top: 0; width: 8.2mm; height: 9.4mm; background-size: contain; }
+  h3::before { left: -10.2mm; top: 0; width: 4.8mm; height: 6.4mm; background-size: contain; }
+  .figure-line b { font-size: 17pt; }
+  .wide { break-inside: avoid; }
+  .wide img { max-height: 64mm; width: auto; max-width: 100%; }
+  .wide.tall img { max-height: 108mm; }
+  .wide.mid img { max-height: 86mm; }
+  .wide.pages img { max-height: 68mm; }
+  tr:first-child { break-after: avoid; }
+  table { break-inside: avoid; font-size: 8.4pt; margin: 1mm 0 3mm; }
+  table.list { break-inside: auto; }
+  tr { break-inside: avoid; }
+  .figure-line { break-inside: avoid; break-after: avoid; }
+  .table-wrap { overflow: visible; }   /* a scrolling box cannot be split across pages */
+  th, td { padding: 1mm 4mm 1mm 0; }
+  .exp { color: var(--export); font-weight: 600; }
+.imp { color: var(--import); font-weight: 600; }
+.terminus { margin-top: 4mm; padding-top: 2mm; font-size: 8.5pt; }
+  .links a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; color: var(--muted); }
+}
+</style>
+</head>
+<body>
+
+<header class="opening">
+  <div>
+    <h1>A year of electricity across Europe's borders</h1>
+    <p class="answer">In 2025, France and Sweden exported in almost every hour and Italy imported in almost every hour, while Germany changed direction from one day to the next 100 times.</p>
+    <p class="standfirst">Europe's power plants are tied together by one large network, and electricity crosses its borders all day and all night. I put 34,000 power plant sites and every hourly flow of the year on one map, and asked: who sends, who receives, and what makes a country change sides?</p>
+    <p class="byline">Lik Ren Tai, December 2026</p>
+    <ul class="links">
+      <li><a href="https://likrentai.github.io/electricityeurope/">Open the animated map (also on phones)</a></li>
+      <li><a href="https://github.com/likrentai/electricityeurope">Code, notebooks and data notes on GitHub</a></li>
+      <li class="web-link"><a href="case-study.pdf">Download this case study as a PDF</a></li>
+    </ul>
+  </div>
+  <figure class="lead">
+    <img src="images/cs_lead.jpg" width="1350" height="1440" alt="Light map of Europe with thousands of coloured dots for power plants. Germany, France, Sweden and Spain have a brown edge, meaning net export; Italy, Britain and Norway a blue edge, meaning net import. Dark lightning bolts sit on straight lines between the countries.">
+    <figcaption>Sunday 26 October 2025, a stormy day. Each dot is a power plant site, sized by capacity and coloured by type. The bolts are electricity crossing a border. Brown edge: the country exports more than it imports. Blue edge: it imports more.</figcaption>
+  </figure>
+</header>
+
+<main class="line">
+<div class="line-inner">
+
+<section>
+  <h2>The question</h2>
+  <p>Electricity is hard to store, so it has to be made at the moment it is used. A country that has too little can switch on more plants, or it can buy from a neighbour that has some to spare. In Europe the second is often cheaper, and the wires for it are there. The result is a constant exchange that most people never see.</p>
+  <p>I wanted to make it visible, together with the power plants that stand behind it. Which countries nearly always send, and which nearly always receive? Do some change sides, and is it the season, the weather or the day that decides? And what does it look like when a part of the network fails?</p>
+</section>
+
+<section>
+  <h2>The data</h2>
+  <div class="table-wrap"><table class="list">
+    <tr><th>What</th><th>Source</th><th>Period</th></tr>
+    <tr><td>Physical flows across 71 borders, in MW</td><td>ENTSO-E Transparency Platform</td><td>All 8,760 hours of 2025</td></tr>
+    <tr><td>Power plants: 40,128 units at 33,992 sites, 1,056 GW</td><td>Global Energy Monitor, with solar records from TransitionZero; corrected for this project</td><td>In service during 2025</td></tr>
+    <tr><td>Official capacity by country, to test the plant list</td><td>Eurostat</td><td>End of 2024</td></tr>
+    <tr><td>Outlines of offshore wind farms; positions of large plants</td><td>EMODnet Human Activities; Wikidata</td><td>December 2026</td></tr>
+  </table></div>
+  <p>The map covers 34 countries. <b>Net export</b> here means everything a country sent out minus everything it took in, over the borders on the map. The flows are physical: the electricity that really crossed the border, which is not the same as what was sold. Electricity often passes through a country on its way to another, and it is then counted at each border.</p>
+  <p>Four countries publish yearly totals that can be compared with mine, and they come close:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Net export in 2025, TWh</th><th>This project</th><th>Published</th></tr>
+    <tr><td>France, without Britain (RTE)</td><td class="n">70.5</td><td class="n">69.7</td></tr>
+    <tr><td>Norway (Statistics Norway)</td><td class="n">22.5</td><td class="n">22.8</td></tr>
+    <tr><td>Finland (Statistics Finland)</td><td class="n">&minus;5.5</td><td class="n">&minus;5.6</td></tr>
+    <tr><td>Italy (Terna)</td><td class="n">&minus;48.6</td><td class="n">&minus;46.9</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>One page, eight screens</h2>
+  <div class="table-wrap"><table class="list">
+    <tr><th>Screens</th><th>What they answer</th></tr>
+    <tr><td>1 to 4: the plants</td><td>Where are Europe's power plants, how large is each type, when were they built and what does each country have? The same 34,000 dots fly from the map into circles, columns and bars, and back.</td></tr>
+    <tr><td>5 to 7: three days</td><td>Germany's largest net import, its largest net export two months later, and the blackout in Spain and Portugal hour by hour.</td></tr>
+    <tr><td>8: explore</td><td>Play the whole year, or pick a day from the calendar and play its hours. Click a country to see its own year and its neighbours.</td></tr>
+  </table></div>
+  <figure class="wide pages">
+    <img src="images/cs_page.jpg" width="1800" height="1018" alt="Four screens of the page: eight circles of dots by type of power plant; columns of dots by decade; bars of dots by country with Germany, France and Spain at the top; and the explore screen with Germany selected, its calendar in blue and brown and the map with flows">
+    <figcaption>The dots by type, by decade and by country, and the last screen with Germany selected.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>What the data shows</h2>
+  <p>On average 51.6 GW was crossing a border at any moment of 2025, and 452 TWh in the whole year, about what France uses in a year. The busiest day was 16 December (68.2 GW on average), the quietest 29 April (41.8 GW).</p>
+
+  <h3>Germany changes direction</h3>
+  <div class="figure-line"><b>25 GW</b><span>between 28 August, when Germany took in 13.3 GW net, and 26 October, when it sent out 12.1 GW net (daily averages)</span></div>
+  <p>Germany was a net importer over the year (23.9 TWh), but not every day: on 94 of 365 days it exported more than it imported, and it changed sides 100 times. On Thursday 28 August, power came in from all ten neighbours, most of all from the Netherlands (3.4 GW) and France (3.3 GW). On Sunday 26 October, as storm Joshua blew itself out, nine of the ten flows had turned around; only France was still sending. Most of the change can be read from the weather map: no other country here has as much wind power as Germany.</p>
+  <p>Importing does not mean that a country cannot supply itself. Price decides: according to the German regulator, most imports happen because a neighbour can make the power more cheaply.</p>
+  <figure class="wide pages">
+    <img src="images/cs_pair.jpg" width="1800" height="828" alt="Two maps of central Europe side by side. Left, 28 August 2025: Germany has a wide blue edge. Right, 26 October 2025: Germany has a wide brown edge and the bolts on its borders sit on lines of similar width.">
+    <figcaption>Left: 28 August 2025, Germany importing (blue edge). Right: 26 October 2025, Germany exporting (brown edge).</figcaption>
+  </figure>
+  <figure class="wide chart">
+    <img src="images/cs_f1_germany.png" width="1700" height="794" alt="Bar chart of the German net flow on each day of 2025. Most days are below zero, to minus 13.3 GW on 28 August. Short groups of days are above zero, the highest 12.1 GW on 26 October.">
+    <figcaption>Every day of 2025. The exports come in short groups of days, spread over most of the year.</figcaption>
+  </figure>
+
+  <h3>France nearly always sends, Italy nearly always receives</h3>
+  <div class="figure-line"><b>98%</b><span>of all hours, France was a net exporter; Italy was one in 1.3% of hours</span></div>
+  <p>Most countries lie somewhere between. At the two ends the picture hardly changes, whatever the season or the weather. <b>France</b> sent out 82.4 TWh net over the borders shown. With the one cable to Britain that is missing here, the French grid operator gives 92.3 TWh, a national record. Nearly half of the French capacity on the map is nuclear, which runs day and night. <b>Sweden</b>, with water, nuclear and wind power, exported even more steadily: 99% of hours. <b>Italy</b> took in 48.6 TWh, twice as much as Germany.</p>
+  <figure class="wide chart tall">
+    <img src="images/cs_f2_share.png" width="1770" height="1517" alt="Bar chart of 33 countries by share of hours with a net export in 2025: Sweden 99 percent, France 98, Bosnia and Herzegovina 84, Norway 82, down to Croatia 8, Estonia 7 and Italy 1. Net export over the year is listed on the right: France plus 82.4 TWh, Italy minus 48.6.">
+    <figcaption>Germany includes Luxembourg, Ireland includes Northern Ireland. Flows to countries outside the map are not counted.</figcaption>
+  </figure>
+
+  <h3>Switzerland changes with the seasons</h3>
+  <div class="figure-line"><b>&minus;0.4 TWh</b><span>is all that is left of the Swiss balance after a year in which 23 TWh went out and nearly the same came in</span></div>
+  <p>Germany follows the weather; Switzerland follows the calendar. From April to September it exported 4.5 TWh net, when snow melt fills its rivers and the sun is high. From October to March it imported 4.8 TWh. The two halves almost cancel out, so the yearly figure alone would hide the whole story. One caution: 2025 was not an ordinary year. Swiss production fell by about 17%, and a large nuclear plant, G&ouml;sgen, was out of service in the winter, so December may show a deeper import than usual.</p>
+  <figure class="wide chart">
+    <img src="images/cs_f3_switzerland.png" width="1311" height="747" alt="Bar chart of the Swiss net flow by month in 2025, in average GW: January minus 0.6, February minus 0.8, March minus 1.4, April plus 0.4, May plus 0.8, June plus 2.1, July plus 1.3, August plus 0.8, September plus 0.7, October minus 0.5, November minus 1.3, December minus 2.1.">
+    <figcaption>Average net flow in each month of 2025.</figcaption>
+  </figure>
+
+  <h3>The day the lines went still</h3>
+  <div class="figure-line"><b>2.3 GW to zero</b><span>within two hours: the flow from Spain to Portugal on 28 April 2025</span></div>
+  <p>At 12:33 on 28 April, the grids of mainland Spain and Portugal collapsed. The flow data shows the morning before: until 9:00, Portugal was sending power to Spain; by 11:00 the direction had turned and Spain was sending 2.3 GW. From 13:00 the line is flat, and it stayed below 0.1 GW until 1 May. An expert panel led by ENTSO-E reported in March 2026 that no single failure was to blame: voltage rose out of control and plants switched themselves off one after another.</p>
+  <p>The border with France shows something else: a hole. ENTSO-E has no complete figures for the 35 hours from 13:00. On the page, that line disappears, and the text says why. A missing number is not a zero.</p>
+  <figure class="wide chart">
+    <img src="images/cs_f4_blackout.png" width="1735" height="794" alt="Line chart of hourly flows from 27 April noon to 30 April 2025. Spain to Portugal rises from minus 2.4 GW in the early morning of 28 April to plus 2.3 GW at 11:00 and falls to zero from 13:00, where it stays. Spain to France runs between plus 1 and plus 2.6 GW until the failure at 12:33, then has no data for 35 hours.">
+    <figcaption>Hourly averages, so the failure at 12:33 falls inside the hour from 12:00 to 13:00.</figcaption>
+  </figure>
+
+  <h3>Built in waves</h3>
+  <div class="figure-line"><b>76%</b><span>of the capacity at sites opened since 2010 is wind or solar</span></div>
+  <p>The plants in service today still show when each kind had its time. Sites from the 1950s and 1960s are mostly dams. Of the 112 GW of nuclear power, 79 GW stands at sites opened in the 1980s. Gas had its turn in the 2000s (98 GW), and since then it has been wind and solar. The size of a site has changed as much as its type: 49 sites hold all the nuclear capacity, while the wind is spread over 7,473 sites and the solar farms over 23,690.</p>
+  <figure class="wide chart mid">
+    <img src="images/cs_f5_decades.png" width="1590" height="990" alt="Stacked columns of capacity by the decade a site opened, in GW: before 1950 20, 1950s 33, 1960s 61, 1970s 103, 1980s 149 of which more than half nuclear, 1990s 73, 2000s 176 of which more than half gas, 2010s 220 with wind the largest part, since 2020 183 mostly solar and wind, unknown 38.">
+    <figcaption>The year is that of the oldest unit still in service at each site. Plants that have closed are not in the data, so the chart shows what is left, not everything that was built.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Problems in the data, and how they were handled</h2>
+  <ul class="plain">
+    <li><b>Wind farms far from their true place.</b> Compared with the mapped outlines, 20 offshore wind farms (11.4 GW) stood 13 to 142 km away from where they are, some of them marked as exact. They were moved.</li>
+    <li><b>Plants that do not exist, or exist twice.</b> A 682 MW wind farm in Norway and a 350 MW one in the Netherlands were never built. Others were listed under two names. Another 37 units were placed at the middle point of their country, because nobody knew more. All were left out.</li>
+    <li><b>Databases that copy each other.</b> To check positions I looked for a second source, and two of them turned out to share the coordinates of the first, errors included. The 336 largest plants on land were therefore compared with Wikidata: 293 matched by name, and the other 43 were looked at one by one. One Swedish dam was still 8 km off.</li>
+    <li><b>One flow counted twice.</b> The published flow from Belgium to Germany already contains the flow from Belgium to Luxembourg. Taking it out leaves exactly 1,003 MW as the highest value in each direction, which is the limit of the single cable between the two countries.</li>
+    <li><b>Gaps.</b> Up to three missing hours were filled with a straight line (138 border hours). Longer gaps stay empty (119 border hours).</li>
+    <li><b>An average that hid half the story.</b> My first calendar added up daily averages and showed 28 to 64 GW crossing the borders. When a flow goes one way in the morning and back in the evening, the average is near zero. Counted hour by hour it is 42 to 68 GW.</li>
+  </ul>
+  <figure class="wide chart tall">
+    <img src="images/cs_p1_positions.png" width="1773" height="1163" alt="Chart of 20 offshore wind farms and the distance they were moved, from Borssele III and IV at 142 km and Dogger Bank at 136 km down to Seagreen at 13 km.">
+    <figcaption>How far each offshore wind farm was from its mapped outline.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Limits</h2>
+  <p>Not every line is here. The licence does not cover two cables to Britain, IFA (about 10.6 TWh a year from France) and Nemo Link from Belgium, and links to countries outside the map, such as Ukraine, Morocco and T&uuml;rkiye, are left out. The exports of France and Belgium and the imports of Britain are therefore larger than shown. The plant list misses most small plants: compared with Eurostat (31 countries), it holds 86% of thermal capacity and 82% of hydro and onshore wind, but only 41% of all solar, because rooftops are not in it. About 10% of the capacity has only an approximate position. The dots show what a plant can deliver, not what it did deliver, so the map cannot say which plant supplied which flow. The lines join the middle of the countries, not the real cables. And this is one year, with its own weather and its own accidents.</p>
+</section>
+
+<section>
+  <h2>Where this could be useful</h2>
+  <ul class="plain">
+    <li><b>Grid and energy planners:</b> the hourly view shows which borders reverse often, and yearly totals can hide that, as in Switzerland.</li>
+    <li><b>Teachers and communicators:</b> the page explains imports and exports of electricity without a single equation, and one click shows any country's year.</li>
+    <li><b>Anyone who uses open plant data:</b> the notebooks list every correction with its reason, and show a way to test a global database against better local sources.</li>
+  </ul>
+  <p>The approach transfers to any network with open flow data, such as gas pipelines, rail freight or the regional electricity grids of North America.</p>
+</section>
+
+<section>
+  <h2>About</h2>
+  <p>Lik Ren Tai applies data science in two fields: environmental science and railway systems. This project was built with Python (pandas, NumPy, requests, matplotlib, fontTools) and plain HTML and JavaScript (canvas, no libraries).</p>
+</section>
+
+<div class="terminus">
+  <p><b>Data.</b> Flows: ENTSO-E Transparency Platform, cross-border physical flows, CC BY 4.0, converted to hourly net flows. Plants: Global Energy Monitor, Global Integrated Power Tracker, September 2026 release, CC BY 4.0, including records from TransitionZero, Solar Asset Mapper, August 2025, CC BY-NC 4.0; corrected and merged by site. Capacity: Eurostat, nrg_inf_epc and nrg_inf_epcrw. Offshore outlines: EMODnet Human Activities, Wind Farms. Position checks: Wikidata, CC0. Country shapes: Natural Earth.</p>
+  <p><b>Sources for the text.</b> RTE, <a href="https://analysesetdonnees.rte-france.com/en/annual-review-2025/trade">Annual Electricity Review 2025</a> (92.3 TWh net export; consumption about 450 TWh). Bundesnetzagentur, <a href="https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260104_SMARD.html">2025 electricity market data</a>, which gives 21.9 TWh of net imports in commercial trade. ENTSO-E, <a href="https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/">28 April 2025 blackout, final report</a>, 20 March 2026. Swiss Federal Office of Energy, <a href="https://www.admin.ch/en/newnsb/YQtEZcK-D9fQ">energy use in 2025</a>; ElCom, activity report 2025 (G&ouml;sgen). Yearly totals in the table: RTE, Statistics Norway, Statistics Finland and Terna. Deutscher Wetterdienst, <a href="https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/6357/vollherbst-vom-feinsten">storm Joshua</a>, 23 October 2025 (called Benjamin in other countries).</p>
+  <p>An independent project, not affiliated with any of the organisations above. Typefaces: Bricolage Grotesque and Newsreader (SIL Open Font License).</p>
+</div>
+
+</div>
+</main>
+</body>
+</html>
