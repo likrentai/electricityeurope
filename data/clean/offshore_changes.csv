@@ -1,0 +1,31 @@
+country,plant,unit,mw,change,km,old_lat,old_lon,new_lat,new_lon,reason
+DE,Nordergründe wind farm,--,111.0,moved,17.8,53.6796,8.1051,53.8349,8.1691,EMODnet outline: Nordergründe
+DE,Nordsee One wind farm,--,332.0,moved,76.0,54.444,7.682,53.981,6.8167,EMODnet outline: Nordsee One
+FR,Provence Grand Large wind farm,--,25.0,moved,14.5,43.1665,4.9709,43.1918,4.7956,EMODnet outline: Provence Grand Large Faraman
+FR,Saint Nazaire wind farm,--,480.0,moved,26.0,47.2146,-2.2724,47.1577,-2.6061,EMODnet outline: Saint-Nazaire
+FR,Saint-Brieuc wind farm,--,496.0,moved,14.2,48.7782,-2.6931,48.8537,-2.5364,EMODnet outline: Saint-Brieuc
+GB,Beatrice wind farm,--,588.0,moved,18.8,58.0882,-2.9502,58.2541,-2.8845,EMODnet outline: Beatrice Offshore Wind Farm
+GB,Dogger Bank wind farm,A,1200.0,moved,135.8,55.9673,2.33,54.7695,1.909,EMODnet outline: Dogger Bank A
+GB,Dudgeon wind farm,1,402.0,moved,53.8,53.1175,0.6135,53.2654,1.3807,EMODnet outline: Dudgeon
+GB,East Anglia wind farm,EA4,714.0,moved,25.2,52.137,2.1728,52.2374,2.5035,EMODnet outline: East Anglia One
+GB,Hornsea wind farm,1,1218.0,moved,39.9,53.6815,1.4207,53.8833,1.9219,"EMODnet outline: Hornsea Project 1 (Heron East) Wind Farm, Hornsea Project 1 (Njord) Wind Farm, Hornsea Project 1 (Heron West) Wind Farm"
+GB,Humber Gateway A wind farm,--,219.0,moved,31.7,53.3875,0.5006,53.6443,0.2931,EMODnet outline: Humber Gateway
+GB,Race Bank wind farm,1,289.8,moved,23.0,53.136,0.5892,53.2766,0.8414,EMODnet outline: Race Bank
+GB,Race Bank wind farm,2,283.5,moved,23.0,53.136,0.5892,53.2766,0.8414,EMODnet outline: Race Bank
+GB,Seagreen offshore wind farm,1,1075.0,moved,13.4,56.6355,-1.9266,56.5978,-1.7183,EMODnet outline: Seagreen Phase 1 Windfarm
+GB,Triton Knoll (Innogy) wind farm,--,857.0,moved,29.6,53.2123,0.8616,53.4785,0.8386,EMODnet outline: Triton Knoll
+GB,Westermost Rough A wind farm,--,210.0,moved,83.4,53.0977,0.5615,53.8059,0.1498,EMODnet outline: Westermost Rough
+NL,Borssele III & IV offshore wind farm,1,360.0,moved,142.4,52.6878,4.2486,51.6689,2.9693,EMODnet outline: Borssele Kavel III
+NL,Borssele III & IV offshore wind farm,2,380.0,moved,140.3,52.6878,4.2486,51.7362,2.8821,EMODnet outline: Borssele Kavel IV
+NL,Borssele Site V wind farm,--,19.0,moved,85.9,52.4393,3.4169,51.7092,3.0033,EMODnet outline: Borssele Kavel V
+NL,Gemini Offshore Wind Park,--,600.0,moved,35.3,53.719,5.9811,54.0364,5.964,"EMODnet outline: Buitengaats / Gemini I, ZeeEnergie / Gemini II"
+NL,Hollandse Kust Zuid wind farm,1,385.0,moved,28.4,52.554,4.3374,52.3732,4.0409,EMODnet outline: HKZ Kavel I
+NL,Hollandse Kust Zuid wind farm,2,350.0,moved,37.8,52.554,4.3374,52.2912,3.9834,EMODnet outline: HKZ Kavel II
+NL,Hollandse Kust Zuid wind farm,3,385.0,moved,49.5,52.6705,3.9456,52.2276,4.0148,EMODnet outline: HKZ Kavel III
+NL,Hollandse Kust Zuid wind farm,4,380.0,moved,40.1,52.6705,3.9456,52.3306,4.1449,EMODnet outline: HKZ Kavel IV
+GB,Beatrice Demonstrator wind farm,--,10.0,moved,18.7,58.2528,-2.8884,58.0882,-2.9502,position swapped with Beatrice wind farm
+GB,European Offshore Wind Deployment Centre (Eowdc) wind farm,--,96.8,left out,,,,,,"listed twice, same as Aberdeen Offshore wind farm"
+GB,Spiorad na Mara offshore wind farm,--,62.0,left out,,,,,,"copy of Teesside: same position, capacity and year"
+DE,Nordsee Ost wind farm,--,295.2,capacity and year,,,,,,"332 MW, 2017 is Nordsee One; EMODnet: 295.2 MW, 2015"
+GB,Moray East offshore wind farm,--,950.0,added,,,,58.1886,-2.719,missing in GEM
+GB,Neart na Gaoithe offshore wind farm,--,450.0,added,,,,56.268,-2.2495,GEM still says construction; operating since 2025

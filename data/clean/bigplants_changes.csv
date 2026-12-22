@@ -1,0 +1,16 @@
+change,country,plant,units,mw,km,reason
+left out,NO,Hordavind wind farm,1,682.0,,never built: the Norwegian regulator NVE still had it as an unprocessed plan in 2025 (case 201902985)
+left out,ES,Trillo Node solar farm,3,626.0,,same 626 MW Solaria complex as Cifuentes-Trillo solar farm
+left out,ES,Oriol solar farm,1,328.0,,other name of Ceclavín solar farm (GEM wiki)
+left out,NO,Pohjoinen wind farm,1,99.0,,other name of Sørfjord wind farm (GEM wiki)
+left out,GR,Bekrevenikos Mikri Petra solar farm,18,203.8,,"18 parts at the place of the 204 MW Kozani (ELPE) solar farm, together 204 MW"
+left out,NL,Noordoostpolder-Westermeerwind Windpark,1,285.0,,"285 MW on land = NOP Agrowind (195) and Zuidwester (90), both listed separately"
+left out,NL,Dronten offshore wind farm,1,17.0,,"Irene Vorrink wind farm, dismantled from 2022 and replaced by Windplanblauw (Vattenfall)"
+left out,ES,Ceuta power station,1,83.0,,"on the African coast, outside the area of the map"
+left out,ES,Melilla power station,1,36.0,,"on the African coast, outside the area of the map"
+left out,DE,PVAnlage Greven CBS19 2.000 kWp solar project,1,2.0,,"position in the North Sea, true place unknown"
+moved,NL,Noordoostpolder-Westermeerwind Windpark,1,144.0,76.2,Wikidata Q21002464
+moved,NL,Windplanblauw offshore wind farm,1,132.0,82.6,"site of the former Irene Vorrink wind farm, Wikidata Q112113053"
+moved,GR,Ptolemaïda power station,1,660.0,9.4,GEM has the position of the old Kardia plant; Wikidata Q11996445
+moved,IT,Livorno Ferraris power station,1,805.0,9.7,GEM has the town; Wikidata Q19380053
+moved,SE,Harsprånget hydroelectric plant,1,818.0,7.8,GEM has a position next to Porjus; Vattenfall: about 8 km downstream of Porjus

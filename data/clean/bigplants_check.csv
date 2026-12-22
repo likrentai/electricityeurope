@@ -1,0 +1,337 @@
+country,plant,mw,group,lat,lon,wikidata_name,item,km,same_name
+AL,Fierza hydroelectric plant,500.0,hydro,42.2514,20.0431,Fierza Hydroelectric Power Station,Q696290,0.2,True
+AL,Komani hydroelectric plant,600.0,hydro,42.1033,19.8224,Koman Hydroelectric Power Station,Q1127602,0.01,False
+AT,Kops II hydroelectric plant,525.0,hydro,46.9756,10.043,Kopswerk II,Q1784148,0.76,False
+AT,Malta Hauptstufe hydroelectric plant,730.0,hydro,46.8701,13.329,Kraftwerk Rottau,Q30974132,0.07,False
+AT,Mellach power station,1084.0,gas,46.9082,15.4923,Mellach CC power plant,Q1495007,0.05,True
+AT,Silz hydroelectric plant,500.0,hydro,47.2689,10.9682,Kraftwerk Silz,Q19388477,0.04,True
+AT,Simmering power station,1264.5,bio_geo,48.1815,16.4334,Simmering power station,Q1786203,0.04,True
+AT,Theiss power station,725.0,gas,48.3949,15.7102,Theiß power station,Q1521544,0.18,False
+BA,Tuzla Thermal Power Plant,740.0,coal,44.521,18.6064,Tuzla Power Station,Q7857286,0.11,True
+BE,Awirs power station,875.0,gas,50.5851,5.418,Centrale des Awirs,Q19379244,0.04,True
+BE,Coo II hydroelectric plant,690.0,hydro,50.3846,5.8616,Coo-Trois-Ponts Hydroelectric Power Station,Q1639208,0.04,True
+BE,Doel nuclear power plant,1998.0,nuclear,51.3254,4.2597,Doel Nuclear Power Station,Q1739399,0.1,True
+BE,Drogenbos power station,572.0,gas,50.8023,4.299,Drogenbos power plant,Q2944469,0.03,True
+BE,Tihange nuclear power plant,2098.0,nuclear,50.5334,5.2714,Tihange Nuclear Power Station,Q1739481,0.3,True
+BG,Bobov Dol power station,630.0,coal,42.2858,23.0328,Bobov Dol Power Plant,Q3441556,0.03,True
+BG,Chaira hydroelectric plant,864.0,hydro,42.1622,23.8714,Chaira Hydro Power Plant,Q3441810,0.86,True
+BG,Kozloduy nuclear power plant,2080.0,nuclear,43.7497,23.7685,Kozloduy Nuclear Power Plant,Q1032792,0.43,True
+BG,Maritsa Iztok-1 power station,690.0,coal,42.1573,25.9084,Q106413928,Q106413928,0.03,False
+BG,Maritsa Iztok-2 power station,1602.0,coal,42.2541,26.134,Maritsa East 2 TPP,Q12295921,0.26,True
+BG,Varna power station,630.0,gas,43.1948,27.7655,Varna Power Plant,Q3441524,0.15,True
+CH,Beznau nuclear power plant,760.0,nuclear,47.552,8.2281,Beznau Nuclear Power Plant,Q686800,0.03,True
+CH,Bieudron hydroelectric plant,1260.0,hydro,46.183,7.2515,Bieudron Hydroelectric Power Station,Q4130812,0.19,True
+CH,Goesgen nuclear power plant,1060.0,nuclear,47.3656,7.968,Gösgen Nuclear Power Plant,Q687422,0.07,False
+CH,Leibstadt nuclear power plant,1275.0,nuclear,47.6012,8.1845,Leibstadt Nuclear Power Plant,Q281837,0.06,True
+CH,Limmern hydroelectric plant,1000.0,hydro,46.849,9.0125,Linth–Limmern Power Stations,Q689068,0.58,False
+CH,Nant De Drance hydroelectric plant,900.0,hydro,46.0625,6.8982,Nant de Drance Hydropower Plant,Q124461335,0.37,True
+CZ,Chvaletice power station,820.0,coal,50.0281,15.4505,Chvaletice Power Station,Q2153090,0.17,True
+CZ,Detmarovice power station,600.0,coal,49.9072,18.4646,Elektrárna Dětmarovice,Q3435621,0.56,True
+CZ,Dlouhé Stráně I hydroelectric plant,650.0,hydro,50.0854,17.1795,Dlouhé stráně Hydro Power Plant,Q1507459,0.06,True
+CZ,Dukovany nuclear power plant,2000.0,nuclear,49.0852,16.1479,Dukovany Nuclear Power Station,Q687033,0.08,True
+CZ,Ledvice power station,770.0,coal,50.5766,13.7798,Ledvice power station,Q11878023,0.07,True
+CZ,Pocerady power station,1847.0,coal,50.4267,13.6747,CCGT Počerady,Q106715452,0.31,True
+CZ,Prunerov power station,800.0,coal,50.418,13.259,Prunéřov Power Stations,Q2944705,0.0,True
+CZ,Temelin nuclear power plant,2164.0,nuclear,49.1796,14.3795,Temelín Nuclear Power Station,Q1502091,0.29,True
+CZ,Tusimice power station,800.0,coal,50.3819,13.34,Tušimice Power Station,Q2944731,0.11,True
+DE,Altbach power station,1045.0,coal,48.7172,9.3708,Altbach Power Station,Q323828,0.31,True
+DE,Bergkamen power station,800.0,bio_geo,51.6367,7.6206,Bergkamen Power Station,Q318019,0.12,True
+DE,Berlin-Reuter-West power station,600.0,coal,52.5346,13.2445,Reuter West power station,Q1601493,0.14,True
+DE,Bexbach-C power station,780.0,coal,49.3635,7.2371,Bexbach Power Station,Q317970,0.07,True
+DE,Boxberg power station,2582.0,coal,51.4194,14.5736,Boxberg Power Station,Q158955,0.72,True
+DE,Datteln power station,1100.0,coal,51.632,7.3459,Datteln power station,Q1786083,0.35,True
+DE,Dormagen power station,586.0,gas,51.0791,6.8287,Kraftwerk Bayer Dormagen,Q15294503,0.02,True
+DE,Duisburg-Walsum power station,790.0,coal,51.5286,6.7119,Walsum power station,Q464136,0.01,True
+DE,Emden power station,522.0,bio_geo,53.3422,7.2062,Emden power station,Q20671817,0.33,True
+DE,Emsland power station,1837.0,gas,52.4819,7.3067,Emsland gas power station,Q1349188,0.12,True
+DE,Franken 1 power station,835.0,gas,49.4208,11.0077,Franken I power station,Q685443,0.08,True
+DE,GKM (Mannheim) power station,2147.0,coal,49.4457,8.4904,Grosskraftwerk Mannheim,Q1333390,0.57,True
+DE,Gersteinwerk power station,1390.0,gas,51.6735,7.7205,Gerstein power station,Q1515067,0.25,False
+DE,Goldisthal hydroelectric plant,1060.0,hydro,50.5178,11.0085,Goldisthal Pumped Storage Station,Q895734,1.63,True
+DE,Heilbronn power station,1066.0,coal,49.1753,9.2074,Heilbronn Power Station,Q318035,0.24,True
+DE,Herne power station,1225.0,coal,51.5511,7.1882,Herne Power Plant,Q464165,0.06,True
+DE,Huckingen power station,640.0,gas,51.3699,6.7163,Duisburg-Huckingen power station,Q1707198,0.87,True
+DE,Ingolstadt power station,783.8,bio_geo,48.7648,11.4917,Ingolstadt power station,Q1640812,0.85,True
+DE,Irsching power station,2142.0,gas,48.767,11.58,Irsching Power Station,Q878529,0.06,True
+DE,Janschwalde power station,2140.0,coal,51.8357,14.4578,Jänschwalde Power Station,Q572553,0.2,True
+DE,Knapsack Gas power station,1252.0,gas,50.859,6.841,Knapsack I combined cycle power station,Q19377541,0.02,True
+DE,Lausward power station,826.4,gas,51.2214,6.7313,Lausward power station,Q1786148,0.01,True
+DE,Lippendorf power station,1866.0,coal,51.1845,12.3729,Lippendorf Power Station,Q462730,0.35,True
+DE,Ludwigshafen Mitte power station,503.0,gas,49.5138,8.4314,Kraftwerk BASF-Ludwigshafen,Q1786055,0.02,True
+DE,Luenen-Stummhafen power station,810.0,coal,51.6144,7.4643,Lünen-Stummhafen power station,Q15290568,0.19,True
+DE,Mainz power station,836.0,gas,50.0264,8.2379,Kraftwerk Mainz,Q30973700,0.06,True
+DE,Marbach power station,695.0,oil,48.9281,9.2311,Marbach power station,Q185556,0.1,True
+DE,Markersbach hydroelectric plant,1046.0,hydro,50.5176,12.8804,Markersbach Pumped Storage Power Plant,Q895640,1.19,True
+DE,Munchen Sud power station,643.0,gas,48.114,11.556,Heizkraftwerk München Süd,Q139366,0.03,True
+DE,Neurath power station,2200.0,coal,51.0358,6.633,Neurath Power Station,Q315254,1.32,True
+DE,Niederaussem power station,2278.0,coal,50.9969,6.6675,Niederaußem Power Station,Q515143,0.19,False
+DE,Niehl power station,873.0,gas,50.9749,6.988,Heizkraftwerk Niehl,Q1356052,0.0,True
+DE,Quierschied-Weiher power station,724.0,coal,49.3353,7.0306,Weiher power plant,Q1786183,0.0,True
+DE,RDK (Karlsruhe) power station,1823.0,coal,49.0125,8.3028,Rheinhafen power station,Q1560112,0.0,False
+DE,Robert Frank power station,508.0,gas,52.5458,9.1136,"Landesbergen power station ""Robert Frank""",Q1786143,0.11,True
+DE,Rostock power station,553.0,coal,54.1428,12.1329,Rostock Power Station,Q455004,0.17,True
+DE,Schkopau power station,980.0,coal,51.3985,11.9504,Schkopau Power Station,Q322648,0.29,True
+DE,Scholven power station,878.0,coal,51.6006,7.0046,Scholven Power Station,Q454978,0.41,True
+DE,Schwarze Pumpe power station,1600.0,coal,51.5379,14.3535,Schwarze Pumpe power station,Q464720,0.2,True
+DE,Staudinger power station,1175.0,coal,50.0885,8.9528,Staudinger Power Station,Q277070,0.06,True
+DE,Trianel Hamm power station,838.0,gas,51.674,7.9292,Hamm-Uentrop power station,Q1457084,0.01,True
+DE,Wehr hydroelectric plant,910.0,hydro,47.6521,7.9258,Wehr power station,Q1786227,1.24,True
+DE,Weisweiler power station,1995.0,coal,50.8396,6.3224,Weisweiler power plant,Q127617,0.1,True
+DE,Wilhelmshaven Engie power station,830.0,coal,53.5748,8.137,Wilhelmshaven Power Station (Engie),Q1786230,0.0,True
+DK,Avedore power station,835.0,bio_geo,55.6022,12.4791,Avedøre Power Station,Q3432240,0.06,True
+DK,Kyndby power station,646.0,oil,55.8124,11.8793,Kyndby power station,Q11982744,0.05,True
+ES,Aboño power station,1410.2,coal,43.5536,-5.7219,Aboño Power Plant,Q5760844,0.11,True
+ES,Aldeadàvila hydroelectric plant,810.0,hydro,41.2086,-6.6866,Aldeadávila Dam,Q2885019,0.36,True
+ES,Almaraz nuclear power plant,2093.0,nuclear,39.807,-5.6986,Almaraz Nuclear Power Plant,Q1431041,0.18,True
+ES,Amorebieta power station,786.0,gas,43.2347,-2.7497,Central Térmica de Boroa,Q8248378,0.02,False
+ES,Arcos de la Frontera power station,1585.4,gas,36.6721,-5.8164,Arcos de la Frontera Power Plant,Q5760857,0.05,True
+ES,Arrubal power station,784.6,gas,42.4194,-2.2511,Arrúbal Power Plant,Q8343549,0.01,True
+ES,As Pontes power station,856.0,gas,43.4414,-7.8626,As Pontes Power Station,Q3398318,0.09,True
+ES,Ascó nuclear power plant,2060.0,nuclear,41.1993,0.5694,Ascó Nuclear Power Plant,Q1640098,0.08,True
+ES,Bahia de Algeciras power station,821.0,gas,36.184,-5.388,Bahía de Algeciras Power Plant,Q5760827,0.16,True
+ES,Bahía de Bizkaia power station,785.0,gas,43.359,-3.0921,Bahía de Bizkaia Power Station,Q8239905,0.26,True
+ES,Besós 5 power station,859.0,gas,41.4185,2.2286,Besós V power station,Q5760829,0.02,True
+ES,Campo de Gibraltar power station,780.5,gas,36.1834,-5.3933,Campo de Gibraltar Power Plant,Q5760831,0.04,True
+ES,Cartagena (Escombreras) power station,1248.7,gas,37.5727,-0.9384,Cartagena Power Plant,Q5760764,0.08,True
+ES,Castejón power station,1222.2,gas,42.1718,-1.6773,Castejón 2 power plant,Q8343542,0.05,True
+ES,Castellón power station,1640.0,gas,39.9592,-0.001,Castelló thermal power station,Q3434722,0.43,False
+ES,Castelnou power station,800.0,gas,41.2167,-0.2928,Castelnou Energía,Q5760833,0.0,True
+ES,Cedillo hydroelectric plant,500.0,hydro,39.6641,-7.5401,Cedillo Dam,Q11963336,0.05,True
+ES,Cifuentes-Trillo solar farm,626.0,solar,40.709,-2.6312,Trillo Nuclear Power Plant,Q1739484,1.14,True
+ES,Cofrentes nuclear power plant,1102.0,nuclear,39.2134,-1.0509,Cofrentes Nuclear Power Plant,Q1715858,0.37,True
+ES,Cortes La Muela I hydroelectric plant,635.0,hydro,39.2438,-0.9319,La Muela-Cortes hydro power plant,Q106149455,0.02,True
+ES,Cortes La Muela II hydroelectric plant,882.0,hydro,39.2444,-0.9314,La Muela-Cortes hydro power plant,Q106149455,0.06,True
+ES,El Fangal power station,1199.0,gas,37.5709,-0.9458,Engie Energía Cartagena,Q5872805,0.04,False
+ES,Escatrón 3 power station,804.0,gas,41.2971,-0.3399,Escatrón Thermal Power Plant,Q5760883,0.32,True
+ES,Escombreras Iberdrola power station,816.0,gas,37.5647,-0.9513,Escombreras Power Plant,Q5760886,0.05,True
+ES,Francisco Pizarro solar farm,553.0,solar,39.5731,-5.7051,,,,False
+ES,José María Oriol hydroelectric plant,957.0,hydro,39.7291,-6.8854,Alcántara dam,Q94989675,0.12,False
+ES,Los Barrios power station,589.0,coal,36.1828,-5.42,Los Barrios power plant,Q5760908,0.0,True
+ES,Núñez De Balboa solar farm,500.0,solar,38.4533,-6.226,Núñez de Balboa photovoltaic plant,Q135016815,1.57,True
+ES,Palos power station,1166.8,gas,37.1845,-6.8928,Palos de la Frontera power plant,Q11994661,0.53,True
+ES,Plana del Vent power station,834.1,gas,40.9596,0.8692,Plana del Vent Power Plant,Q5760840,0.03,True
+ES,Puerto De Barcelona power station,866.2,gas,41.3366,2.1594,Barcelona power station,Q5409868,0.02,True
+ES,Sagunto power station,1232.1,gas,39.6425,-0.2332,Sagunto Power Station,Q7399391,0.05,True
+ES,Soto de Ribera power station,1204.0,coal,43.3117,-5.874,Soto de Ribera Power Plant,Q5760918,0.1,True
+ES,Trillo Node solar farm,626.0,solar,40.7048,-2.5909,Trillo Nuclear Power Plant,Q1739484,2.67,True
+ES,Trillo nuclear power plant,1066.0,nuclear,40.7016,-2.6227,Trillo Nuclear Power Plant,Q1739484,0.05,True
+ES,Vandellos nuclear power plant,1087.0,nuclear,40.9511,0.8662,Vandellòs Nuclear Power Plant,Q507704,0.05,True
+ES,Villarino hydroelectric plant,810.0,hydro,41.255,-6.4874,Villarino hydro power plant,Q12009828,0.13,True
+FI,Loviisa nuclear power plant,1062.0,nuclear,60.3708,26.3468,Loviisa Nuclear Power Plant,Q1061884,0.16,True
+FI,Meri-Pori power station,614.0,coal,61.6322,21.4047,Meri-Pori power plant,Q11882096,0.12,True
+FI,Olkiluoto nuclear power plant,3560.0,nuclear,61.2366,21.4413,Olkiluoto Nuclear Power Plant,Q1412996,0.05,True
+FI,Vuosaari power station,648.0,gas,60.2203,25.1697,,,,False
+FR,Belleville nuclear power plant,2726.0,nuclear,47.5103,2.875,Belleville Nuclear Power Plant,Q1645882,0.06,True
+FR,Blayais nuclear power plant,3804.0,nuclear,45.256,-0.6932,Blayais Nuclear Power Plant,Q1739363,0.12,True
+FR,Bouchain power station,585.0,gas,50.2972,3.3164,Bouchain power station,Q16039769,0.26,True
+FR,Bugey nuclear power plant,3724.0,nuclear,45.7973,5.2706,Bugey Nuclear Power Plant,Q1186009,0.05,True
+FR,Bâthie hydroelectric plant,600.0,hydro,45.6452,6.4443,centrale électrique de la Bathie,Q15918216,0.22,True
+FR,Cattenom nuclear power plant,5448.0,nuclear,49.416,6.2169,Cattenom Nuclear Power Plant,Q1371612,0.09,True
+FR,Chinon nuclear power plant,3816.0,nuclear,47.2254,0.1656,Chinon Nuclear Power Plant,Q1735581,0.68,True
+FR,Chooz nuclear power plant,3120.0,nuclear,50.0901,4.7872,Chooz Nuclear Power Plant,Q1739377,0.24,True
+FR,Civaux nuclear power plant,3122.0,nuclear,46.4555,0.6582,Civaux Nuclear Power Plant,Q1739375,0.32,True
+FR,Cordemais power station,1260.0,coal,47.2767,-1.8816,Cordemais Power Station,Q2944654,0.3,True
+FR,Cruas nuclear power plant,3824.0,nuclear,44.6325,4.7546,Cruas Nuclear Power Plant,Q288334,0.16,True
+FR,DK6 (Dunkerque) power station,808.0,gas,51.0482,2.3255,DK6,Q3011361,0.04,False
+FR,Dampierre nuclear power plant,3748.0,nuclear,47.7321,2.5185,Dampierre Nuclear Power Plant,Q918661,0.18,True
+FR,Emile Huchet power station,1527.0,coal,49.1533,6.7015,Émile-Huchet,Q28496355,0.12,True
+FR,Flamanville nuclear power plant,4414.0,nuclear,49.5366,-1.8823,Flamanville Nuclear Power Plant,Q390252,0.07,True
+FR,Golfech nuclear power plant,2726.0,nuclear,44.106,0.8443,Golfech Nuclear Power Plant,Q1465285,0.65,True
+FR,Grand Maison hydroelectric plant,1713.0,hydro,45.1454,6.0515,centrale de Grand'Maison,Q17778280,0.04,True
+FR,Gravelines nuclear power plant,5706.0,nuclear,51.0141,2.1332,Gravelines Nuclear Power Station,Q1739407,0.21,True
+FR,Martigues-Ponteau power station,998.0,gas,43.3582,5.0211,centrale thermique de Martigues,Q64997939,0.18,True
+FR,Montézic hydroelectric plant,910.0,hydro,44.7372,2.6432,Montézic Power Station,Q16536848,0.69,True
+FR,Nogent nuclear power plant,2726.0,nuclear,48.5171,3.5181,Nogent Nuclear Power Plant,Q1471555,0.11,True
+FR,Paluel nuclear power plant,5528.0,nuclear,49.8582,0.6354,Paluel Nuclear Power Plant,Q1530519,0.02,True
+FR,Penly nuclear power plant,2764.0,nuclear,49.9764,1.2107,Penly Nuclear Power Plant,Q1318977,0.09,True
+FR,Revin hydroelectric plant,808.0,hydro,49.9276,4.6171,Revin Pumped Storage Power Plant,Q16627510,0.35,True
+FR,Saint-Laurent nuclear power plant,1912.0,nuclear,47.7197,1.5783,Saint-Laurent Nuclear Power Plant,Q644493,0.1,True
+FR,St. Alban nuclear power plant,2762.0,nuclear,45.4043,4.7554,Saint-Alban Nuclear Power Plant,Q2409863,0.06,True
+FR,Super Bissorte hydroelectric plant,742.0,hydro,45.2047,6.5779,Super-Bissorte hydropower plant,Q12004031,0.36,True
+FR,Tricastin nuclear power plant,3820.0,nuclear,44.3311,4.7311,Tricastin nuclear power plant,Q154006,0.03,True
+FR,Vaires power station,600.0,oil,48.8736,2.6559,Thermal power plant of Vaires-sur-Marne,Q2944735,0.07,True
+GB,Ballylumford power station,720.0,gas,54.845,-5.786,Ballylumford power station,Q2944652,0.06,True
+GB,Carrington power station,950.5,gas,53.4377,-2.4101,Carrington Power Station,Q5046442,0.22,True
+GB,Clyde wind farm,522.8,wind_onshore,55.4728,-3.5453,,,,False
+GB,Connah's Quay power station,1380.0,gas,53.2317,-3.0815,Connah's Quay Power Station,Q5161301,0.06,True
+GB,Coryton power station,800.0,gas,51.5118,0.5079,Coryton Power Station,Q5173812,0.02,True
+GB,Damhead Creek power station,805.0,gas,51.4249,0.6014,Damhead Creek power station,Q5212205,0.11,True
+GB,Deeside power station,500.0,gas,53.2332,-3.0526,Deeside Power Station,Q5251011,0.14,True
+GB,Didcot power station,1590.0,gas,51.6223,-1.2609,Didcot A Power Station,Q116912852,0.13,True
+GB,Dinorwig hydroelectric plant,2016.0,hydro,53.1206,-4.1153,Dinorwig Power Station,Q1146238,0.61,True
+GB,Drax power station,2676.0,bio_geo,53.7372,-0.999,Drax power station,Q1629859,0.23,True
+GB,Grain power station,1415.0,gas,51.443,0.7078,Grain Power Station,Q11972432,0.02,True
+GB,Hartlepool nuclear power plant,1310.0,nuclear,54.6341,-1.1801,Hartlepool Nuclear Power Station,Q572403,0.11,True
+GB,Heysham nuclear power plant,2610.0,nuclear,54.0302,-2.913,Heysham 1 power station,Q104946799,0.27,True
+GB,Immingham power station,1330.0,gas,53.6378,-0.2367,Immingham Power Station,Q6005237,0.23,True
+GB,Keadby power station,1658.0,gas,53.5944,-0.7504,Keadby Power Station,Q6382090,0.0,True
+GB,Killingholme Power Station,622.0,gas,53.657,-0.255,Killingholme A power station,Q21061736,0.28,True
+GB,Kilroot power station,824.0,gas,54.7245,-5.7673,Kilroot power station,Q6408172,0.06,True
+GB,Langage power station,905.0,gas,50.3878,-4.011,Langage Power Station,Q6485663,0.08,True
+GB,Little Barford power station,735.0,gas,52.2053,-0.2668,Little Barford Power Station,Q6649001,0.17,True
+GB,Marchwood power station,920.0,gas,50.898,-1.4375,Marchwood Power Station,Q18161324,0.1,True
+GB,Medway power station,755.0,gas,51.4396,0.6894,Medway Power Station,Q3430521,0.06,True
+GB,Pembroke power station,2305.0,gas,51.6844,-4.9967,Pembroke B Power Station,Q2944691,0.59,True
+GB,Peterhead power station,1840.0,gas,57.4772,-1.7889,Peterhead Power Station,Q7178058,0.0,True
+GB,Rocksavage power station,810.0,gas,53.3152,-2.7228,Rocksavage Power Station,Q7355577,0.17,True
+GB,Rye House power station,715.0,gas,51.7632,0.0097,Rye House power station,Q7384976,0.11,True
+GB,Saltend power station,1200.0,gas,53.7354,-0.2432,Salt End Power Station,Q54327834,0.01,False
+GB,Seabank power station,1258.0,gas,51.5392,-2.67,Seabank Power Station,Q7440154,0.11,True
+GB,Severn power station,850.0,gas,51.5475,-2.975,Uskmouth BESS,Q138527941,0.49,False
+GB,Sizewell nuclear power plant,1250.0,nuclear,52.2145,1.6206,Sizewell B power station,Q104946709,0.08,True
+GB,South Humber Bank power station,1390.0,gas,53.6008,-0.1446,South Humber Bank Power Station,Q7567510,0.26,True
+GB,Spalding power station,950.0,gas,52.8072,-0.1333,Spalding Power Station,Q7572988,0.1,True
+GB,Staythorpe C power station,1772.0,gas,53.0737,-0.859,Staythorpe Power Station,Q7605141,0.25,True
+GB,Sutton Bridge power station,819.0,gas,52.7571,0.1919,Sutton Bridge Power Station,Q7650222,0.09,True
+GB,Torness nuclear power plant,1364.0,nuclear,55.9679,-2.4086,Torness Nuclear Power Station,Q1466261,0.03,True
+GB,West Burton power station,1360.0,gas,53.3627,-0.8118,,,,False
+GB,Whitelee wind farm,539.0,wind_onshore,55.6659,-4.2945,Whitelee Wind Farm,Q4019566,0.95,True
+GR,Agios Dimitrios power station,995.0,coal,40.3942,21.9249,Agios Dimitrios Power Station,Q954726,0.05,True
+GR,Agios Nikolaos power station,1604.0,gas,38.3585,22.6883,Agios Nikolaos power station,Q17766633,0.09,True
+GR,Gek-Terna Komotini power station,877.0,gas,41.1181,25.3894,,,,False
+GR,Lavrio power station,914.0,gas,37.7463,24.0666,Lávrio power station,Q30973210,0.04,True
+GR,Megalopoli power station,846.0,gas,37.4174,22.1079,Megalopoli Power Plant,Q3443962,0.05,True
+GR,Ptolemaïda power station,660.0,coal,40.4097,21.7876,Kardia Power Plant,Q19376943,0.14,False
+GR,Thiva Heron power station,582.0,gas,38.2795,23.3305,Heron thermal power station,Q30973294,0.06,True
+HR,Zakučac hydroelectric plant,538.0,hydro,43.4575,16.7016,Zakučac Hydroelectric Power Plant,Q3438030,0.01,True
+HU,Dunamenti power station,698.0,gas,47.3283,18.9169,Dunamenti Erőmű Power Plant,Q911400,0.04,True
+HU,Matra power station,944.0,coal,47.7903,20.0636,Mátra Power Plant,Q168477,0.08,True
+HU,Paks nuclear power plant,2027.0,nuclear,46.5776,18.8532,Paks Nuclear Power Plant,Q1188635,0.57,True
+IE,Aghada power station,701.0,gas,51.8347,-8.2362,Aghada Power Station,Q11957021,0.0,True
+IE,Huntstown power station,796.0,gas,53.4119,-6.3261,Huntstown Power Station,Q19374953,0.0,True
+IE,Moneypoint power station,1830.0,coal,52.608,-9.4243,Moneypoint power station,Q6899351,0.05,True
+IE,Poolbeg power station,555.0,gas,53.3396,-6.1867,Poolbeg Generating Station,Q7228597,0.18,True
+IT,Altomonte power station,808.0,gas,39.7118,16.215,Altomonte power plant,Q11957609,0.05,True
+IT,Anapo hydroelectric plant,500.0,hydro,37.1101,15.1493,Anapo hydroelectric power station,Q56358182,1.12,True
+IT,Andrea Palladio power station,840.0,gas,45.4314,12.2468,Andrea Palladio power plant,Q3664639,0.09,True
+IT,Aprilia power station,800.0,gas,41.5616,12.6337,Aprilia power plant,Q97182168,0.03,True
+IT,Archimede power station,743.0,gas,37.14,15.2159,Archimede combined cycle power plant,Q3664636,0.11,True
+IT,Bertonico - Turano Lodigliano power station,800.0,gas,45.2268,9.6377,Bertonico-Turano Lodigiano power plant,Q97182174,0.03,True
+IT,Brindisi Nord power station,1283.0,gas,40.6441,17.9808,Edipower Brindisi power plant,Q3664640,0.16,True
+IT,Brindisi Sud power station,1980.0,coal,40.5636,18.0322,Federico II power station,Q3664518,0.05,False
+IT,Cassano D'Adda power station,956.0,gas,45.5115,9.5098,Cassano d’Adda power plant,Q17761941,0.02,True
+IT,Chivasso power station,1123.0,gas,45.1856,7.9016,Chivasso power plant,Q97277661,0.03,True
+IT,Edolo hydroelectric plant,950.0,hydro,46.1721,10.3442,Edolo Pumped Storage Plant,Q5340183,0.31,True
+IT,Enipower Mantova power station,831.0,gas,45.1503,10.8349,Enipower Mantova power plant,Q97182233,0.08,True
+IT,Entracque Chro hydroelectric plant,1064.0,hydro,44.2299,7.3908,Entracque Power Plant,Q3434274,0.69,True
+IT,Ferrera Erbognone Refinery power station,1006.0,gas,45.0996,8.8663,Ferrera Erbognone power plant,Q11968742,0.04,True
+IT,Fiume Santo power station,720.0,coal,40.8462,8.307,Fiume Santo coal-fired power plant,Q17772520,0.24,True
+IT,Gissi power station,840.0,gas,42.0502,14.5639,Gissi power plant,Q17776176,0.04,True
+IT,Grosio hydroelectric plant,737.0,hydro,46.292,10.266,centrale idroelettrica di Grosio,Q3664571,0.02,True
+IT,ISAB Energy Priolo power station,512.0,gas,37.1266,15.2175,Isab Energy,Q19375845,1.57,True
+IT,La Casella power station,1598.0,gas,45.0904,9.4805,Centrale Termoelletrica di La Casella,Q19378684,0.05,True
+IT,La Spezia power station,682.0,gas,44.1122,9.8842,Eugenio Montale thermoelectric plant,Q3664641,0.79,False
+IT,Livorno Ferraris power station,805.0,gas,45.2817,8.0849,,,,False
+IT,Marghera Levante power station,1546.0,gas,45.4458,12.2552,Marghera Levante power plant,Q19381036,0.03,True
+IT,Modugno power station,800.0,gas,41.1025,16.756,Modugno power plant,Q19381733,0.04,True
+IT,Moncalieri power station,780.0,gas,44.993,7.6755,Moncalieri power plant,Q3664578,0.02,True
+IT,Montalto Di Castro power station,610.0,gas,42.3572,11.5373,Montalto di Castro Nuclear Power Station,Q615128,0.52,True
+IT,Ostiglia power station,1168.0,gas,45.0603,11.1374,Ostiglia power plant,Q19384929,0.06,True
+IT,Piacenza power station,806.0,gas,45.0543,9.7086,Piacenza power plant,Q97182292,0.12,True
+IT,Porto Corsini power station,718.0,gas,44.4836,12.2652,Porto Corsini power plant,Q97179445,0.02,True
+IT,Presenzano Edison power station,765.0,gas,41.3766,14.0764,Presenzano Hydroelectric Plant,Q7241025,1.27,True
+IT,Presenzano hydroelectric plant,985.0,hydro,41.3854,14.0929,Presenzano Hydroelectric Plant,Q7241025,0.5,True
+IT,Ravenna power station,903.0,gas,44.4485,12.2375,Enipower Ravenna power plant,Q19386285,0.01,True
+IT,Rizziconi power station,768.0,gas,38.4453,15.99,Rizziconi Power Station,Q11998022,0.03,True
+IT,Roncovalgrande hydroelectric plant,1000.0,hydro,46.0694,8.7324,Roncovalgrande Hydroelectric Plant,Q14646095,0.04,True
+IT,Rosignano power station,536.0,gas,43.3813,10.4485,Roselectra,Q97277749,0.02,False
+IT,S.E.F. Ferrara power station,762.0,gas,44.8641,11.5944,Ferrara power plant,Q97179670,0.04,True
+IT,San Filippo del Mela power station,960.0,oil,38.2022,15.2832,San Filippo del Mela power plant,Q19387537,0.2,True
+IT,Sarroch power station,636.0,gas,39.0777,9.0162,Sarlux power plant,Q11999586,0.52,False
+IT,Scandale power station,814.0,gas,39.1022,17.0325,Scandale power plant,Q11999654,0.02,True
+IT,Sermide power station,1151.0,gas,45.0265,11.2522,Sermide power plant,Q19388252,0.09,True
+IT,Simeri Crichi power station,885.0,gas,38.8759,16.6569,Simeri Crichi thermoelectric power plant,Q97179578,0.03,True
+IT,Sparanise power station,760.0,gas,41.1783,14.1129,Sparanise power plant,Q97170317,0.04,True
+IT,Sulcis power station,590.0,coal,39.1976,8.4015,Sulcis power plant,Q12003920,0.17,True
+IT,Taranto CHP power station,1044.0,gas,40.4638,17.2465,,,,False
+IT,Tavazzano power station,1950.0,gas,45.3325,9.4364,Tavazzano power plant,Q19391999,0.1,True
+IT,Termini Imerese power station,1636.0,gas,37.968,13.7508,Termini Imerese power plant,Q12005579,0.1,True
+IT,Termoli power station,844.2,gas,41.9369,15.0004,Termoli power plant,Q97182374,0.01,True
+IT,Torrevaldaliga Nord power station,1980.0,coal,42.1269,11.7583,Torrevaldaliga Nord coal-fired power plant,Q3664649,0.06,True
+IT,Torrevaldaliga Sud power station,1140.0,gas,42.1241,11.7624,Torrevaldaliga Sud natural gas-fired power plant,Q12007122,0.06,True
+IT,Torviscosa power station,867.0,gas,45.817,13.2891,Torviscosa power plant,Q12007183,0.01,True
+IT,Turbigo power station,1285.0,gas,45.5205,8.7413,Turbigo Power Station,Q3664650,0.09,True
+IT,Vado Ligure power station,800.0,gas,44.2755,8.4305,Vado Ligure power plant,Q12008789,0.05,True
+LT,Kruonis hydroelectric plant,900.0,hydro,54.799,24.2475,Kruonis Pumped Storage Plant,Q1580291,1.07,True
+LT,Lietuvos power station,1045.0,gas,54.7701,24.6474,Elektrėnai Power Plant,Q2632924,0.31,False
+LU,Vianden hydroelectric plant,1294.0,hydro,49.9395,6.1825,Vianden Pumped Storage Plant,Q328955,1.21,True
+LV,Plavinas hydroelectric plant,894.0,hydro,56.5833,25.2401,Pļaviņas Hydroelectric Power Plant,Q2984983,0.1,True
+LV,Riga-2 power station,881.0,gas,56.918,24.2766,TEC-2,Q16353451,0.3,False
+MK,Bitola power station,699.0,coal,41.0583,21.4843,Bitola power plant,Q109894770,0.2,True
+NL,Amer power station,500.0,bio_geo,51.7098,4.8437,Amercentrale,Q4600031,0.05,False
+NL,Bergum power station,808.0,gas,53.2098,6.0296,Bergum power station,Q1906142,0.05,True
+NL,Borssele nuclear power plant,515.0,nuclear,51.4312,3.7174,Borssele Nuclear Power Station,Q1381790,0.1,True
+NL,Claus power station,1304.0,gas,51.1541,5.9095,Claus power station,Q2656343,0.17,True
+NL,Delesto power station,523.0,gas,53.3185,6.9544,Delesto-1 Power Plant Netherlands,Q30973745,0.05,True
+NL,Diemen power station,684.0,gas,52.3389,5.0213,Diemen power stations,Q2797710,0.05,True
+NL,EEM power station,1931.0,gas,53.4417,6.856,Eemshaven Power Station,Q23988593,0.39,False
+NL,Eemshaven power station,1600.0,coal,53.4355,6.8793,Eemshaven Power Station,Q23988593,1.3,True
+NL,Enecogen power station,870.0,gas,51.957,4.0916,Enecogen power plant,Q2047855,0.13,True
+NL,Maasvlakte Power Station (Onyx Power),800.0,coal,51.9439,4.0717,Maasvlakte Power Station (Engie),Q29414104,0.11,True
+NL,Maasvlakte Power Station (Uniper),1100.0,coal,51.9587,4.0272,Maasvlakte Power Plant,Q2552071,0.17,True
+NL,Magnum (Eemshaven) power station,1410.0,gas,53.4502,6.8548,Magnum power station,Q1962746,0.06,True
+NL,Maxima power station,880.0,gas,52.5772,5.53,Maximacentrale,Q1848875,0.04,False
+NL,Moerdijk power station,766.0,gas,51.6851,4.5809,Moerdijk power station,Q2692360,0.04,True
+NL,Rijnmond power station,810.0,gas,51.8902,4.3547,EP NL Rijnmond 1,Q2133125,0.02,True
+NL,Sloe power station,870.0,gas,51.4482,3.6928,Sloe power plant,Q23931380,0.05,True
+NL,Velsen power station,820.0,gas,52.4723,4.6329,Centrale Velsen,Q12009249,0.02,True
+NO,Aurland 1 hydroelectric plant,840.0,hydro,60.8627,7.3019,Aurland power station,Q4581595,0.87,True
+NO,Hordavind wind farm,682.0,wind_onshore,60.8574,5.7661,Vemundsbotn power station,Q12009257,3.86,False
+NO,Kvilldal hydroelectric plant,1240.0,hydro,59.5283,6.6544,Kvilldal power station,Q4574437,0.05,True
+NO,Lang Sima hydroelectric plant,580.0,hydro,60.4997,7.142,Lang-Sima Power Station,Q76769206,0.0,True
+NO,Rana hydroelectric plant,500.0,hydro,66.2949,14.2705,Rana power station,Q4572626,0.99,True
+NO,Saurdal hydroelectric plant,640.0,hydro,59.4791,6.6924,Saurdal power station,Q4576004,1.19,True
+NO,Svartisen hydroelectric plant,600.0,hydro,66.7295,13.9144,Svartisen power station,Q4574377,0.14,True
+NO,Sy Sima hydroelectric plant,720.0,hydro,60.5068,7.1411,Lang-Sima Power Station,Q76769206,0.79,True
+NO,Tonstad hydroelectric plant,960.0,hydro,58.6593,6.717,Tonstad power station,Q7821687,0.01,True
+PL,Belchatow power station,5030.0,coal,51.2664,19.3306,Bełchatów Power Station,Q1546242,0.26,True
+PL,Dolna Odra power station,2274.0,coal,53.2078,14.4672,Dolna Odra Power Station,Q1164234,0.21,True
+PL,Jaworzno power station,2445.0,bio_geo,50.2091,19.2126,Jaworzno Power Station,Q990952,0.71,True
+PL,Kozienice power station,3994.0,coal,51.6673,21.4613,Kozienice Power Station,Q1786153,0.31,True
+PL,Laziska power station,905.0,coal,50.1345,18.8444,Łaziska Power Station,Q8080562,0.24,True
+PL,Opole power station,3332.0,coal,50.7518,17.882,Opole Power Station,Q9252500,0.14,True
+PL,Ostrołęka power station,681.1,coal,53.1036,21.6125,Ostrołęka Power Station,Q9390228,0.0,True
+PL,Plock power station,630.0,gas,52.588,19.678,Q97173457,Q97173457,0.79,False
+PL,Polaniec power station,1882.0,bio_geo,50.4377,21.3377,Połaniec Power Station,Q3503862,0.06,True
+PL,Porąbka-Żar hydroelectric plant,552.0,hydro,49.7803,19.2116,Pumped-storage hydroelectricity Żar,Q609296,1.53,True
+PL,Rybnik power station,875.0,coal,50.1341,18.522,Rybnik Power Station,Q751203,0.14,True
+PL,Siekierki power station,591.0,coal,52.1915,21.0862,Siekierki Power Station,Q1786207,0.3,True
+PL,Turów power station,1948.0,coal,50.9478,14.9119,Turów power station,Q1418949,0.07,True
+PL,Zeran power station,1076.0,coal,52.2947,20.9933,Żerań Power Station,Q1786249,0.04,True
+PL,Żarnowiec hydroelectric plant,780.0,hydro,54.7224,18.0826,Żarnowiec Pumped Storage Power Station,Q1727941,0.03,True
+PT,Alto Lindoso hydroelectric plant,630.0,hydro,41.8721,-8.2029,Alto Lindoso Dam,Q9649084,0.01,True
+PT,Elecgas Pego power station,836.0,gas,39.4689,-8.1113,,,,False
+PT,Gouvães hydroelectric plant,880.0,hydro,41.4938,-7.727,Gouvães Dam,Q56371722,0.18,True
+PT,Lares power station,826.0,gas,40.1245,-8.775,,,,False
+PT,Ribatejo power station,1176.0,gas,39.0118,-8.9521,,,,False
+PT,Tapada do Outeiro power station,990.0,gas,41.07,-8.4587,Former Tapada do Outeiro thermal power station,Q19391970,0.29,True
+PT,Venda Nova III hydroelectric plant,780.0,hydro,41.6932,-8.0279,Vila Nova I Hydroelectric Power Plant,Q110310838,1.98,True
+RO,Braila power station,960.0,oil,45.165,27.9234,Brăila Power Station,Q4981972,0.0,True
+RO,Bucharest-Sud power station,550.0,gas,44.4233,25.979,Bucharest West Power Station,Q4982661,0.16,True
+RO,Cernavodă nuclear power plant,1411.0,nuclear,44.3212,28.0592,Cernavodă Nuclear Power Plant,Q1248956,0.2,True
+RO,Iron Gate I hydroelectric plant,2306.0,hydro,44.6705,22.5282,Iron Gate I Hydroelectric Power Station,Q1289417,0.08,True
+RO,Iron Gate II hydroelectric plant,591.0,hydro,44.3042,22.5648,Iron Gate II Hydroelectric Power Station,Q1136390,0.03,True
+RO,Lotru hydroelectric plant,509.0,hydro,45.447,23.7682,,,,False
+RO,Petrom Brazi power station,920.0,gas,44.8803,25.999,Petrom Brazi Power Station,Q15266078,0.0,True
+RO,Rovinari power station,990.0,coal,44.9106,23.1348,Rovinari Power Station,Q7371723,0.25,True
+RO,Turceni power station,990.0,coal,44.6697,23.4078,Turceni Power Station,Q2944717,0.0,True
+RS,Bajina Bašta Pumped Storage hydroelectric plant,614.0,hydro,43.9647,19.4101,Bajina Bašta Hydroelectric Power Plant,Q30974191,0.07,True
+RS,Kostolac power station,1360.0,coal,44.7277,21.1956,Kostolac B Power Station,Q11878022,1.14,True
+RS,Nikola Tesla power station,3066.0,coal,44.6669,20.12,Nikola Tesla A thermal power plant,Q11991325,3.16,True
+SE,Aroskraft power station,606.0,bio_geo,59.5885,16.5139,"Turbinhuset, Västerås",Q10706497,2.71,False
+SE,Forsmark nuclear power plant,3446.0,nuclear,60.4028,18.1744,Forsmark Nuclear Power Plant,Q1575435,0.43,True
+SE,Harsprånget hydroelectric plant,818.0,hydro,66.9541,19.8147,Porjus Hydroelectric Power Station,Q2944573,0.99,False
+SE,Karlshamn power station,704.0,oil,56.1525,14.8349,Karlshamn Power Plant,Q289958,0.15,True
+SE,Markbygden wind farm,2003.0,wind_onshore,65.3826,20.8631,,,,False
+SE,Oskarshamn nuclear power plant,1450.0,nuclear,57.4166,16.673,Oskarshamn Nuclear Power Plant,Q1539046,0.16,True
+SE,Ringhals nuclear power plant,2288.0,nuclear,57.2574,12.1087,Ringhals Nuclear Power Plant,Q205774,0.41,True
+SE,Stornorrfors hydroelectric plant,599.0,hydro,63.8525,20.0517,Stornorrfors Hydroelectric Power Station,Q3499873,0.0,True
+SE,Öresundsverket power station,575.0,gas,55.6254,13.0409,"Öresundsverket, Malmö",Q10727554,0.08,True
+SI,Krško nuclear power plant,727.0,nuclear,45.9389,15.516,Krško Nuclear Power Plant,Q474478,0.07,True
+SI,Sostanj power station,1029.0,coal,46.3723,15.0534,Šoštanj Power Plant,Q19389753,0.06,True
+SK,Bohunice nuclear power plant,1000.0,nuclear,48.4968,17.6907,Bohunice Nuclear Power Plant,Q833602,0.79,True
+SK,Gabčíkovo hydroelectric plant,720.0,hydro,47.8801,17.5388,Gabčíkovo power station,Q16855011,0.02,True
+SK,Mochovce nuclear power plant,1471.0,nuclear,48.2572,18.4553,Mochovce Nuclear Power Plant,Q1085951,0.75,True
+SK,Čierny Váh hydroelectric plant,734.0,hydro,49.0088,19.9121,Čierny Váh pumped storage hydroelectric power station,Q31927442,0.02,True
+XK,Kosovo A power station,610.0,coal,42.6765,21.0859,Kosovo A Power Station,Q6433360,0.25,True
+XK,Kosovo B power station,680.0,coal,42.6931,21.056,Kosovo B Power Station,Q6433362,0.11,True

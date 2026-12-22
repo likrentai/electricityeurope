@@ -1,0 +1,396 @@
+{
+ "flows": {
+  "hours": 8760,
+  "borders": 71,
+  "total_mean_gw": 51.6,
+  "total_max_gw": 68.2,
+  "total_max_day": "2025-12-16",
+  "total_min_gw": 41.8,
+  "total_min_day": "2025-04-29",
+  "twh_crossing": 452.0
+ },
+ "germany": {
+  "twh": -23.9,
+  "share_hours_exporting": 31.0,
+  "days_exporting": 94,
+  "days_importing": 271,
+  "changes_of_direction": 100,
+  "max_import_day": "2025-08-28",
+  "max_import_gw": -13.3,
+  "max_export_day": "2025-10-26",
+  "max_export_gw": 12.1
+ },
+ "germany_partners": {
+  "2025-08-28": {
+   "NL": -3.44,
+   "FR": -3.25,
+   "CZ": -1.33,
+   "AT": -1.27,
+   "NO": -1.07,
+   "CH": -1.06,
+   "BE": -0.96,
+   "DK": -0.7,
+   "PL": -0.21,
+   "SE": -0.02
+  },
+  "2025-10-26": {
+   "DK": 2.87,
+   "CH": 2.45,
+   "AT": 2.37,
+   "CZ": 1.65,
+   "PL": 1.59,
+   "FR": -1.36,
+   "NL": 1.23,
+   "NO": 0.62,
+   "BE": 0.56,
+   "SE": 0.13
+  }
+ },
+ "share_hours_exporting": {
+  "SE": 99.4,
+  "FR": 98.0,
+  "BA": 83.8,
+  "NO": 82.0,
+  "CZ": 77.1,
+  "NL": 76.2,
+  "ES": 66.5,
+  "GR": 63.8,
+  "BG": 62.2,
+  "SI": 59.2,
+  "AL": 58.6,
+  "SK": 47.0,
+  "CH": 43.7,
+  "PL": 39.9,
+  "RS": 39.9,
+  "AT": 33.8,
+  "DE": 31.4,
+  "FI": 27.8,
+  "MK": 27.5,
+  "RO": 26.5,
+  "DK": 26.1,
+  "PT": 25.1,
+  "LV": 23.5,
+  "XK": 20.5,
+  "HU": 19.9,
+  "ME": 18.9,
+  "LT": 15.6,
+  "GB": 14.7,
+  "IE": 12.4,
+  "BE": 8.0,
+  "HR": 7.7,
+  "EE": 7.3,
+  "IT": 1.3
+ },
+ "net_twh": {
+  "FR": 82.4,
+  "SE": 33.6,
+  "NO": 22.5,
+  "NL": 14.0,
+  "ES": 8.9,
+  "CZ": 7.5,
+  "GR": 2.6,
+  "BA": 2.2,
+  "BG": 2.1,
+  "AL": 0.7,
+  "SI": 0.5,
+  "SK": -0.2,
+  "CH": -0.4,
+  "MK": -0.9,
+  "LV": -1.4,
+  "XK": -1.6,
+  "RS": -1.8,
+  "ME": -2.1,
+  "PL": -2.1,
+  "EE": -2.9,
+  "LT": -3.8,
+  "RO": -4.4,
+  "AT": -5.2,
+  "FI": -5.5,
+  "IE": -5.7,
+  "HR": -5.9,
+  "DK": -7.5,
+  "HU": -8.9,
+  "PT": -9.3,
+  "BE": -16.2,
+  "GB": -18.6,
+  "DE": -23.9,
+  "IT": -48.6
+ },
+ "almost_always_exporting": [
+  "Sweden",
+  "France"
+ ],
+ "almost_always_importing": [
+  "Italy"
+ ],
+ "switzerland": {
+  "twh": -0.4,
+  "apr_sep_twh": 4.5,
+  "oct_mar_twh": -4.8,
+  "month_gw": {
+   "1": -0.6,
+   "2": -0.8,
+   "3": -1.4,
+   "4": 0.4,
+   "5": 0.8,
+   "6": 2.1,
+   "7": 1.3,
+   "8": 0.8,
+   "9": 0.7,
+   "10": -0.5,
+   "11": -1.3,
+   "12": -2.1
+  },
+  "gross_out_twh": 23.2,
+  "share_hours_exporting": 44.0
+ },
+ "blackout": {
+  "es_pt_mw": {
+   "09:00": 244,
+   "10:00": 2055,
+   "11:00": 2308,
+   "12:00": 1451,
+   "13:00": 0,
+   "14:00": 0
+  },
+  "es_fr_hours_missing": 35,
+  "es_fr_missing_from": "2025-04-28T13:00:00+02:00",
+  "es_fr_back": "2025-04-29T23:00:00+02:00",
+  "es_pt_above_100_mw_again": "2025-05-01T00:00:00+02:00"
+ },
+ "plants": {
+  "sites": 33992,
+  "units": 40128,
+  "gw": 1056.1,
+  "by_fuel_gw": {
+   "wind": 235.0,
+   "gas": 230.1,
+   "hydro": 180.2,
+   "solar": 153.9,
+   "nuclear": 112.0,
+   "coal": 104.4,
+   "bio_geo": 25.5,
+   "oil": 14.9
+  },
+  "by_fuel_sites": {
+   "wind": 7473,
+   "gas": 782,
+   "hydro": 1267,
+   "solar": 23690,
+   "nuclear": 49,
+   "coal": 187,
+   "bio_geo": 464,
+   "oil": 80
+  },
+  "decades": {
+   "before 1950": {
+    "nuclear": 0.0,
+    "coal": 0.0,
+    "gas": 0.6,
+    "oil": 0.0,
+    "bio_geo": 0.2,
+    "hydro": 19.2,
+    "wind": 0.0,
+    "solar": 0.0
+   },
+   "1950s": {
+    "nuclear": 0.0,
+    "coal": 3.2,
+    "gas": 1.4,
+    "oil": 0.1,
+    "bio_geo": 0.3,
+    "hydro": 27.9,
+    "wind": 0.0,
+    "solar": 0.0
+   },
+   "1960s": {
+    "nuclear": 0.8,
+    "coal": 12.9,
+    "gas": 3.7,
+    "oil": 0.0,
+    "bio_geo": 0.6,
+    "hydro": 42.9,
+    "wind": 0.0,
+    "solar": 0.0
+   },
+   "1970s": {
+    "nuclear": 12.3,
+    "coal": 27.2,
+    "gas": 18.1,
+    "oil": 7.2,
+    "bio_geo": 4.4,
+    "hydro": 34.1,
+    "wind": 0.0,
+    "solar": 0.0
+   },
+   "1980s": {
+    "nuclear": 79.2,
+    "coal": 26.5,
+    "gas": 10.1,
+    "oil": 1.7,
+    "bio_geo": 2.0,
+    "hydro": 29.4,
+    "wind": 0.0,
+    "solar": 0.0
+   },
+   "1990s": {
+    "nuclear": 8.9,
+    "coal": 14.0,
+    "gas": 33.5,
+    "oil": 0.9,
+    "bio_geo": 4.3,
+    "hydro": 8.8,
+    "wind": 2.8,
+    "solar": 0.0
+   },
+   "2000s": {
+    "nuclear": 9.1,
+    "coal": 4.8,
+    "gas": 97.6,
+    "oil": 1.6,
+    "bio_geo": 4.6,
+    "hydro": 5.3,
+    "wind": 49.4,
+    "solar": 3.2
+   },
+   "2010s": {
+    "nuclear": 0.0,
+    "coal": 12.3,
+    "gas": 46.1,
+    "oil": 0.9,
+    "bio_geo": 6.2,
+    "hydro": 5.6,
+    "wind": 99.5,
+    "solar": 49.3
+   },
+   "since 2020": {
+    "nuclear": 1.7,
+    "coal": 3.5,
+    "gas": 14.8,
+    "oil": 1.4,
+    "bio_geo": 2.3,
+    "hydro": 3.4,
+    "wind": 70.5,
+    "solar": 85.2
+   },
+   "unknown": {
+    "nuclear": 0.0,
+    "coal": 0.0,
+    "gas": 4.2,
+    "oil": 1.0,
+    "bio_geo": 0.7,
+    "hydro": 3.4,
+    "wind": 12.8,
+    "solar": 16.2
+   }
+  },
+  "wind_solar_share_since_2010": 76.0,
+  "country_gw": {
+   "DE": 167.8,
+   "FR": 139.6,
+   "ES": 121.1,
+   "GB": 97.7,
+   "IT": 89.9,
+   "PL": 53.9,
+   "SE": 45.2,
+   "NL": 39.1,
+   "NO": 34.6,
+   "GR": 24.8,
+   "FI": 23.8,
+   "RO": 22.4,
+   "AT": 22.3,
+   "PT": 21.8,
+   "CZ": 18.4,
+   "CH": 18.1,
+   "BE": 17.0,
+   "BG": 14.6,
+   "IE": 13.5,
+   "DK": 12.5,
+   "HU": 10.9,
+   "RS": 7.8,
+   "SK": 6.9,
+   "BA": 5.1,
+   "HR": 5.0,
+   "LT": 4.6,
+   "SI": 3.5,
+   "LV": 3.3,
+   "MK": 2.3,
+   "EE": 2.3,
+   "AL": 2.2,
+   "LU": 1.5,
+   "XK": 1.5,
+   "ME": 1.0
+  },
+  "france_nuclear_share": 47.0,
+  "norway_hydro_share": 84.0,
+  "poland_coal_share": 52.0
+ },
+ "problems": {
+  "offshore_units_moved": 25,
+  "offshore_farms_moved": 20,
+  "offshore_gw_moved": 11.4,
+  "offshore_km_min": 13.0,
+  "offshore_km_max": 142.0,
+  "first_check_changes": {
+   "left out": {
+    "units": 66,
+    "mw": 4742.0
+   },
+   "regrouped": {
+    "units": 5,
+    "mw": 871.0
+   }
+  },
+  "big_plant_changes": {
+   "left out": {
+    "rows": 10,
+    "mw": 2362.0
+   },
+   "moved": {
+    "rows": 5,
+    "mw": 2559.0
+   }
+  },
+  "wikidata_checked": 336,
+  "wikidata_same_name": 293,
+  "border_hours_filled": 138,
+  "border_hours_empty": 119
+ },
+ "coverage_2024": {
+  "All solar": {
+   "plants_gw": 128.8,
+   "official_gw": 314.0,
+   "share": 41.0
+  },
+  "Hydro": {
+   "plants_gw": 161.2,
+   "official_gw": 197.4,
+   "share": 82.0
+  },
+  "Nuclear": {
+   "plants_gw": 102.4,
+   "official_gw": 97.2,
+   "share": 105.0
+  },
+  "Offshore wind": {
+   "plants_gw": 21.2,
+   "official_gw": 20.8,
+   "share": 102.0
+  },
+  "Onshore wind": {
+   "plants_gw": 177.2,
+   "official_gw": 216.3,
+   "share": 82.0
+  },
+  "Solar farms, 1 MW and more": {
+   "plants_gw": 128.8,
+   "official_gw": 112.4,
+   "share": 115.0
+  },
+  "Thermal": {
+   "plants_gw": 322.3,
+   "official_gw": 374.6,
+   "share": 86.0
+  }
+ }
+}

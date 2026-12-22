@@ -1,0 +1,218 @@
+country,group,plants_gw,official_gw,difference_gw
+AL,Nuclear,0.0,0.0,0.0
+AT,Nuclear,0.0,0.0,0.0
+BA,Nuclear,0.0,0.0,0.0
+BE,Nuclear,4.096,3.913,0.183
+BG,Nuclear,2.08,2.006,0.074
+CZ,Nuclear,4.164,4.29,-0.126
+DE,Nuclear,0.0,0.0,0.0
+DK,Nuclear,0.0,0.0,0.0
+EE,Nuclear,0.0,0.0,0.0
+GR,Nuclear,0.0,0.0,0.0
+ES,Nuclear,7.408,7.117,0.291
+FI,Nuclear,4.622,4.369,0.253
+FR,Nuclear,65.69,61.4,4.29
+HR,Nuclear,0.0,0.0,0.0
+HU,Nuclear,2.027,2.027,0.0
+IE,Nuclear,0.0,0.0,0.0
+IT,Nuclear,0.0,0.0,0.0
+LT,Nuclear,0.0,0.0,0.0
+LU,Nuclear,0.0,0.0,0.0
+LV,Nuclear,0.0,0.0,0.0
+ME,Nuclear,0.0,0.0,0.0
+MK,Nuclear,0.0,0.0,0.0
+NL,Nuclear,0.515,0.512,0.003
+NO,Nuclear,0.0,0.0,0.0
+PL,Nuclear,0.0,0.0,0.0
+PT,Nuclear,0.0,0.0,0.0
+RO,Nuclear,1.411,1.411,-0.0
+RS,Nuclear,0.0,0.0,0.0
+SE,Nuclear,7.184,7.001,0.183
+SI,Nuclear,0.727,0.696,0.031
+SK,Nuclear,2.471,2.474,-0.003
+AL,Thermal,0.003,0.098,-0.095
+AT,Thermal,5.479,5.578,-0.099
+BA,Thermal,2.09,2.046,0.044
+BE,Thermal,5.886,7.806,-1.919
+BG,Thermal,5.836,5.471,0.365
+CZ,Thermal,9.408,12.054,-2.646
+DE,Thermal,72.146,90.226,-18.08
+DK,Thermal,4.068,7.439,-3.371
+EE,Thermal,0.563,1.847,-1.284
+GR,Thermal,9.511,11.041,-1.531
+ES,Thermal,31.345,38.325,-6.98
+FI,Thermal,7.772,7.521,0.251
+FR,Thermal,14.247,20.427,-6.18
+HR,Thermal,1.799,1.281,0.518
+HU,Thermal,4.471,4.988,-0.517
+IE,Thermal,6.58,5.315,1.265
+IT,Thermal,55.371,60.809,-5.439
+LT,Thermal,1.402,1.931,-0.529
+LU,Thermal,0.018,0.173,-0.156
+LV,Thermal,1.11,1.155,-0.045
+ME,Thermal,0.225,0.225,0.0
+MK,Thermal,1.242,1.116,0.126
+NL,Thermal,20.583,23.908,-3.324
+NO,Thermal,0.523,0.464,0.059
+PL,Thermal,33.573,34.394,-0.821
+PT,Thermal,4.733,6.15,-1.417
+RO,Thermal,7.35,5.472,1.878
+RS,Thermal,5.448,5.052,0.396
+SE,Thermal,6.61,8.212,-1.602
+SI,Thermal,1.604,1.691,-0.087
+SK,Thermal,1.35,2.336,-0.986
+AL,Hydro,1.77,2.666,-0.896
+AT,Hydro,12.435,15.186,-2.751
+BA,Hydro,2.187,2.298,-0.111
+BE,Hydro,1.308,1.431,-0.123
+BG,Hydro,2.661,3.418,-0.757
+CZ,Hydro,1.819,2.29,-0.471
+DE,Hydro,7.187,10.821,-3.634
+DK,Hydro,0.0,0.007,-0.007
+EE,Hydro,0.0,0.008,-0.008
+GR,Hydro,3.119,3.481,-0.362
+ES,Hydro,16.283,20.14,-3.857
+FI,Hydro,2.545,3.209,-0.664
+FR,Hydro,21.331,26.024,-4.693
+HR,Hydro,1.833,2.19,-0.357
+HU,Hydro,0.0,0.061,-0.061
+IE,Hydro,0.46,0.529,-0.069
+IT,Hydro,17.404,23.294,-5.89
+LT,Hydro,1.001,0.877,0.124
+LU,Hydro,1.294,1.33,-0.036
+LV,Hydro,1.536,1.588,-0.052
+ME,Hydro,0.649,0.705,-0.056
+MK,Hydro,0.524,0.72,-0.196
+NL,Hydro,0.0,0.038,-0.038
+NO,Hydro,28.933,34.549,-5.616
+PL,Hydro,2.101,2.276,-0.175
+PT,Hydro,7.783,8.362,-0.579
+RO,Hydro,6.329,6.659,-0.33
+RS,Hydro,1.587,3.125,-1.538
+SE,Hydro,13.842,16.269,-2.427
+SI,Hydro,1.07,1.353,-0.283
+SK,Hydro,2.197,2.529,-0.332
+AL,Onshore wind,0.0,0.0,0.0
+AT,Onshore wind,3.073,4.092,-1.019
+BA,Onshore wind,0.219,0.219,0.0
+BE,Onshore wind,1.65,3.394,-1.744
+BG,Onshore wind,0.608,0.706,-0.098
+CZ,Onshore wind,0.151,0.363,-0.212
+DE,Onshore wind,39.232,63.53,-24.298
+DK,Onshore wind,2.351,4.868,-2.517
+EE,Onshore wind,0.688,0.693,-0.005
+GR,Onshore wind,5.451,5.366,0.084
+ES,Onshore wind,30.081,32.179,-2.098
+FI,Onshore wind,8.068,8.285,-0.217
+FR,Onshore wind,23.179,22.747,0.432
+HR,Onshore wind,1.065,1.303,-0.238
+HU,Onshore wind,0.319,0.325,-0.006
+IE,Onshore wind,4.382,4.943,-0.561
+IT,Onshore wind,10.044,12.929,-2.885
+LT,Onshore wind,0.914,1.832,-0.918
+LU,Onshore wind,0.132,0.213,-0.081
+LV,Onshore wind,0.1,0.131,-0.031
+ME,Onshore wind,0.118,0.118,0.0
+MK,Onshore wind,0.073,0.073,0.0
+NL,Onshore wind,6.057,6.955,-0.898
+NO,Onshore wind,5.795,4.968,0.827
+PL,Onshore wind,8.577,10.152,-1.575
+PT,Onshore wind,5.73,5.575,0.154
+RO,Onshore wind,3.326,3.095,0.231
+RS,Onshore wind,0.604,0.604,0.0
+SE,Onshore wind,15.194,16.626,-1.432
+SI,Onshore wind,0.0,0.003,-0.003
+SK,Onshore wind,0.0,0.004,-0.004
+AL,Offshore wind,0.0,0.0,0.0
+AT,Offshore wind,0.0,0.0,0.0
+BA,Offshore wind,0.0,0.0,0.0
+BE,Offshore wind,2.256,2.262,-0.006
+BG,Offshore wind,0.0,0.0,0.0
+CZ,Offshore wind,0.0,0.0,0.0
+DE,Offshore wind,9.026,9.215,-0.189
+DK,Offshore wind,2.653,2.644,0.009
+EE,Offshore wind,0.0,0.0,0.0
+GR,Offshore wind,0.0,0.0,0.0
+ES,Offshore wind,0.02,0.005,0.015
+FI,Offshore wind,0.082,0.073,0.009
+FR,Offshore wind,1.995,1.494,0.501
+HR,Offshore wind,0.0,0.0,0.0
+HU,Offshore wind,0.0,0.0,0.0
+IE,Offshore wind,0.025,0.0,0.025
+IT,Offshore wind,0.03,0.031,-0.001
+LT,Offshore wind,0.0,0.0,0.0
+LU,Offshore wind,0.0,0.0,0.0
+LV,Offshore wind,0.0,0.0,0.0
+ME,Offshore wind,0.0,0.0,0.0
+MK,Offshore wind,0.0,0.0,0.0
+NL,Offshore wind,4.727,4.748,-0.02
+NO,Offshore wind,0.138,0.095,0.043
+PL,Offshore wind,0.0,0.0,0.0
+PT,Offshore wind,0.025,0.025,0.0
+RO,Offshore wind,0.0,0.0,0.0
+RS,Offshore wind,0.0,0.0,0.0
+SE,Offshore wind,0.188,0.193,-0.005
+SI,Offshore wind,0.0,0.0,0.0
+SK,Offshore wind,0.0,0.0,0.0
+AL,"Solar farms, 1 MW and more",0.289,0.449,-0.16
+AT,"Solar farms, 1 MW and more",0.817,1.03,-0.213
+BA,"Solar farms, 1 MW and more",0.47,0.236,0.235
+BE,"Solar farms, 1 MW and more",0.862,0.684,0.178
+BG,"Solar farms, 1 MW and more",3.184,3.259,-0.075
+CZ,"Solar farms, 1 MW and more",2.661,1.506,1.156
+DE,"Solar farms, 1 MW and more",30.494,26.311,4.183
+DK,"Solar farms, 1 MW and more",2.772,2.275,0.497
+EE,"Solar farms, 1 MW and more",0.834,0.366,0.469
+GR,"Solar farms, 1 MW and more",5.714,2.644,3.07
+ES,"Solar farms, 1 MW and more",34.008,28.984,5.024
+FI,"Solar farms, 1 MW and more",0.123,0.131,-0.008
+FR,"Solar farms, 1 MW and more",11.892,11.579,0.312
+HR,"Solar farms, 1 MW and more",0.269,0.283,-0.014
+HU,"Solar farms, 1 MW and more",4.025,2.531,1.494
+IE,"Solar farms, 1 MW and more",0.819,0.782,0.037
+IT,"Solar farms, 1 MW and more",5.209,8.863,-3.654
+LT,"Solar farms, 1 MW and more",0.687,0.015,0.671
+LU,"Solar farms, 1 MW and more",0.101,0.077,0.024
+LV,"Solar farms, 1 MW and more",0.329,0.368,-0.039
+ME,"Solar farms, 1 MW and more",0.017,0.0,0.017
+MK,"Solar farms, 1 MW and more",0.44,0.496,-0.056
+NL,"Solar farms, 1 MW and more",6.36,6.79,-0.43
+NO,"Solar farms, 1 MW and more",0.019,0.046,-0.028
+PL,"Solar farms, 1 MW and more",8.798,4.412,4.385
+PT,"Solar farms, 1 MW and more",3.037,3.361,-0.323
+RO,"Solar farms, 1 MW and more",3.082,4.257,-1.175
+RS,"Solar farms, 1 MW and more",0.139,0.098,0.042
+SE,"Solar farms, 1 MW and more",0.429,0.38,0.049
+SI,"Solar farms, 1 MW and more",0.085,0.015,0.07
+SK,"Solar farms, 1 MW and more",0.82,0.214,0.606
+AL,All solar,0.289,0.72,-0.43
+AT,All solar,0.817,8.143,-7.326
+BA,All solar,0.47,0.608,-0.137
+BE,All solar,0.862,9.65,-8.788
+BG,All solar,3.184,4.56,-1.376
+CZ,All solar,2.661,3.984,-1.323
+DE,All solar,30.494,91.204,-60.71
+DK,All solar,2.772,3.945,-1.173
+EE,All solar,0.834,0.877,-0.043
+GR,All solar,5.714,8.827,-3.113
+ES,All solar,34.008,41.492,-7.484
+FI,All solar,0.123,1.247,-1.124
+FR,All solar,11.892,25.083,-13.191
+HR,All solar,0.269,0.902,-0.633
+HU,All solar,4.025,7.166,-3.141
+IE,All solar,0.819,1.323,-0.504
+IT,All solar,5.209,35.437,-30.228
+LT,All solar,0.687,2.404,-1.717
+LU,All solar,0.101,0.548,-0.447
+LV,All solar,0.329,0.66,-0.331
+ME,All solar,0.017,0.064,-0.047
+MK,All solar,0.44,0.869,-0.429
+NL,All solar,6.36,24.773,-18.414
+NO,All solar,0.019,0.767,-0.749
+PL,All solar,8.798,21.721,-12.924
+PT,All solar,3.037,5.639,-2.602
+RO,All solar,3.082,4.257,-1.175
+RS,All solar,0.139,0.181,-0.042
+SE,All solar,0.429,4.829,-4.4
+SI,All solar,0.085,1.421,-1.336
+SK,All solar,0.82,0.728,0.092
