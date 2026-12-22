@@ -103,7 +103,16 @@ a { color: #1d5fb0; }
 #about .fine { font-size: 13px; color: var(--ink2); }
 :focus-visible { outline: 2px solid #1d5fb0; outline-offset: 2px; }
 
-@media screen and (max-width: 800px) {
+@media screen and (min-width: 1001px) and (max-width: 1200px) {
+  .card { width: 290px; }
+  #side { left: 16px; width: 268px; }
+  #bar { padding: 10px 11px; }
+  #ctrl button { padding: 4px 8px; font-size: 13px; }
+  #ctrl button.main { min-width: 108px; }
+  #legend { padding: 6px; }
+  #legend button { font-size: 12.5px; padding: 2px 6px; gap: 6px; }
+}
+@media screen and (max-width: 1000px) {
   .step { align-items: flex-end; padding: 0 12px 16px; min-height: 150vh; }
   .step.first { align-items: flex-end; padding-top: 0; min-height: 100vh; min-height: 100svh; }
   .step.last { min-height: 100vh; min-height: 100svh; }
@@ -364,8 +373,14 @@ let step = { name: "map" };
 
 function insets() {
   if (phone) return step.name === "explore" ? { l: 4, r: 4, t: 70, b: Math.min(270, H * 0.36) } : { l: 4, r: 4, t: 66, b: Math.min(300, H * 0.36) };
-  if (step.name === "explore") return { l: 340, r: 60, t: 10, b: 10 };
-  return { l: 370, r: 60, t: 14, b: 14 };
+  const narrow = W <= 1200;
+  const s = step.name === "explore" ? { l: narrow ? 296 : 340, r: 60, t: 10, b: 10 } : { l: narrow ? 330 : 370, r: 60, t: 14, b: 14 };
+  // keep the map clear of the legend: if it would reach under it, leave that strip free
+  const legend = narrow ? 224 : 254;
+  const w = W - s.l - s.r;
+  const wide = Math.min(w, (H - s.t - s.b) * (BOX[2] - BOX[0]) / (BOX[3] - BOX[1]));
+  if (s.l + (w + wide) / 2 > W - legend) s.r = legend;
+  return s;
 }
 function fitView(b) {
   const s = insets();
@@ -477,11 +492,11 @@ function resize() {
   const key = w + "x" + h;
   if (key === sizeKey) return;
   // a phone hides its address bar while scrolling: ignore small height changes
-  if (sizeKey && w === W && Math.abs(h - H) < 90 && w <= 800) return;
+  if (sizeKey && w === W && Math.abs(h - H) < 90 && w <= 1000) return;
   sizeKey = key;
   W = w;
   H = h;
-  phone = W <= 800;
+  phone = W <= 1000;
   $("panel").style.bottom = "";
   dpr = Math.min(2, window.devicePixelRatio || 1);
   for (const k in cvs) {
@@ -553,7 +568,8 @@ const golden = Math.PI * (3 - Math.sqrt(5));
 function chartArea() {
   const s = insets();
   if (phone) return { l: 10, r: W - 10, t: 74, b: H - s.b };
-  return { l: 400, r: W - (step.name === "country" ? 275 : 240), t: 40, b: H - 60 };
+  const narrow = W <= 1200;
+  return { l: narrow ? 334 : 400, r: W - (narrow ? 225 : 240) - (step.name === "country" ? 35 : 0), t: 40, b: H - 60 };
 }
 function radiusScale() {
   return SETTINGS.dotScale * Math.min(1.35, baseK * (BOX[2] - BOX[0]) / 620);
@@ -591,7 +607,7 @@ function layout(name) {
         pos[2 * i + 1] = cy + rho * Math.sin(j * golden);
       });
       const R = L.scale * Math.sqrt(sum / SETTINGS.pack);
-      L.labels.push({ x: cx, y: cy + R + 17, t: phone && o.f === "bio_geo" ? "Biomass, waste" : SETTINGS.names[o.f], s: Math.round(o.gw / 1000) + " GW, " + o.n.toLocaleString("en-GB") + " sites", align: "center" });
+      L.labels.push({ x: cx, y: cy + R + 17, size: cw < 125 ? (phone ? 11.5 : 12) : 0, t: cw < 200 && o.f === "bio_geo" ? "Biomass, waste" : SETTINGS.names[o.f], s: Math.round(o.gw / 1000) + " GW, " + o.n.toLocaleString("en-GB") + " sites", align: "center" });
     });
   } else {
     // stacked bars made of dots: length grows with capacity, fuels in layers
@@ -641,8 +657,9 @@ function layout(name) {
       });
       const gwText = g.gw >= 9950 ? Math.round(g.gw / 1000) : (g.gw / 1000).toFixed(1);
       if (upright) {
-        L.labels.push({ x: c.l + pitch * (k + 0.5), y: c.b - 4, t: g.t, align: "center" });
-        L.labels.push({ x: c.l + pitch * (k + 0.5), y: c.b - 24 - g.gw * perMW - 10, s: gwText + " GW", align: "center" });
+        const short = { "before 1950": "<1950", "since 2020": "2020s" };
+        L.labels.push({ x: c.l + pitch * (k + 0.5), y: c.b - 4, t: pitch < 80 ? short[g.t] || g.t : g.t, align: "center", size: pitch < 60 ? 11.5 : 0 });
+        L.labels.push({ x: c.l + pitch * (k + 0.5), y: c.b - 24 - g.gw * perMW - 10, s: gwText + (pitch < 44 ? "" : " GW"), align: "center", size: pitch < 60 ? 12 : 0 });
       } else {
         const y = c.t + pitch * (k + 0.5) + 4;
         L.labels.push({ x: c.l + labelRoom - 8, y, t: phone && g.t === "Bosnia and Herzegovina" ? "Bosnia, Herz." : phone && g.t === "North Macedonia" ? "N. Macedonia" : g.t, align: "right", size: Math.min(phone ? 11 : 13, pitch * 0.95) });
